@@ -1,0 +1,15 @@
+{
+  "button": {
+    "over": "What one reel should cost",
+    "label": "Amount",
+    "value": 900,
+    "stopAt": 500,
+    "cta": "Book the edit"
+  },
+  "ladder": [
+    100,
+    300,
+    900
+  ],
+  "bar": "The reel price pyramid"
+}

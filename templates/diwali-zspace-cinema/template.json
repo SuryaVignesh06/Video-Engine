@@ -1,0 +1,38 @@
+{
+  "slug": "diwali-zspace-cinema",
+  "name": "Z-Space Cinema Storytelling",
+  "category": "person_plus_motion_graphics",
+  "compositionId": "DiwaliMovieStory",
+  "sourceFile": "src/compositions/DiwaliMovieStory.tsx",
+  "referenceVideo": "20261108_150556.mp4 production edit (16:9, 30fps, HDR10->BT.709)",
+  "format": { "width": 1920, "height": 1080, "aspect": "16:9", "fps": 30 },
+  "previewFrame": 96,
+  "palette": {
+    "background": "#090A10",
+    "tungstenAmber": "#E8B87D",
+    "festivalGold": "#F59E0B",
+    "warmWhite": "#F4EFE6",
+    "slateTeal": "#6C8EA4",
+    "emeraldConfirm": "#10B981"
+  },
+  "typography": {
+    "behindSubject": "Bricolage Grotesque (800)",
+    "chapterSlate": "Montserrat (700, 0.12em tracking)",
+    "captionPrimary": "Poppins (600)",
+    "captionEnglish": "Playfair Display Italic (500)",
+    "hudMeta": "JetBrains Mono (tabular-nums)"
+  },
+  "visualLanguage": [
+    "3-layer Z-space compositing: velvety f/1.4 bokeh BG + giant behind-subject typography + matted speaker cutout",
+    "3D tilted cinema ticket stubs, tactile NO->YES pill toggles, Figma SelectionFrame callout, 4-seat theater row graphic",
+    "Bilingual lower-center cinema captions (Tenglish active gold word + italic English meaning)",
+    "Unified temporal 35mm film grain + floating golden bokeh embers"
+  ],
+  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "cinematicGlide + SPRING_UI + handheldMicroSway", "aslSec": 3.5 },
+  "audioGuide": {
+    "voiceStyle": "Warm storytelling monologue (-14 LUFS + -47 dB room tone)",
+    "sfx": ["ground_crack", "ground_pulse", "worm_rise", "storm_wall", "sand_shift", "shield_flicker", "rotor_pulse"],
+    "bgmMood": "Warm nostalgic ambient pad & felt piano shimmer (-16.5 dB base, sidechain ducked)"
+  },
+  "bestFor": ["Personal YouTube stories", "Documentary talking-head videos", "Emotional brand films", "Bilingual cinema edits"]
+}

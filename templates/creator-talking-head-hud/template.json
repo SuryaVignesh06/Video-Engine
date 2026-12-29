@@ -1,0 +1,39 @@
+{
+  "slug": "creator-talking-head-hud",
+  "name": "Creator Talking-Head HUD",
+  "category": "person_plus_motion_graphics",
+  "compositionId": "TemplateCreatorTalkingHeadHUD",
+  "sourceFile": "src/templates/CreatorTalkingHeadHUD.tsx",
+  "referenceVideo": "From_Klickpin.com-_..._(5).mp4 (66.43s, 720x1280, 30fps — @artzenmedia style)",
+  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "previewFrame": 18,
+  "palette": {
+    "backgroundDark": "#0E1014",
+    "warmPractical": "#F59E0B",
+    "hookYellow": "#FACC15",
+    "blueprintGrid": "#1E3A8A",
+    "ctaCyan": "#38BDF8",
+    "ctaViolet": "#C084FC",
+    "captionWhite": "#FFFFFF"
+  },
+  "typography": {
+    "hookDisplay": "Bricolage Grotesque (800)",
+    "kicker": "Montserrat (800)",
+    "caption": "Poppins (800)",
+    "meta": "JetBrains Mono"
+  },
+  "visualLanguage": [
+    "Warm golden-hour sunlit creator A-roll framing with deep shadow contrast",
+    "Bold yellow-gold uppercase hook headline floating cleanly above head",
+    "Fanned 3-card floating thumbnail arc hovering above creator silhouette",
+    "50/50 split-screen screen-recording option + cobalt blueprint grid phone cutaway",
+    "Centered minimalist white single-word chest captions + glowing cyan-to-violet comment CTA"
+  ],
+  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_WHIP + SPRING_UI + handheldMicroSway", "aslSec": 2.4 },
+  "audioGuide": {
+    "voiceStyle": "Energetic creator talking-head voice (-14 LUFS)",
+    "sfx": ["worm_rise (hook build)", "ground_pulse (thumbnail arc pop)", "shield_flicker (word/UI snap)", "sand_shift (split wipe)", "storm_wall (CTA drop)"],
+    "bgmMood": "Upbeat airy electronic pop / creator beat (-24 dB ducked)"
+  },
+  "bestFor": ["Instagram Reels & YouTube Shorts", "Editing/design tutorials", "Comment-automation growth videos", "Talking-head creator education"]
+}

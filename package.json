@@ -1,0 +1,50 @@
+{
+  "name": "antigravity-video-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Antigravity Studio-Grade Video & Motion Graphics Engine (Remotion + React 19 + Tailwind v4 + GSAP + Three.js)",
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:showcase": "remotion render src/index.ts EngineShowcase output/showcase_1080p60.mp4",
+    "render:showcase:4k": "remotion render src/index.ts EngineShowcase output/showcase_4k60.mp4 --scale=2",
+    "render:vertical": "remotion render src/index.ts EngineShowcaseVertical output/showcase_vertical_1080x1920_60.mp4",
+    "render:talking-head": "remotion render src/index.ts TalkingHead16x9 output/talking_head_16x9.mp4",
+    "render:reels": "remotion render src/index.ts TalkingHead9x16 output/talking_head_9x16.mp4",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions src/index.ts",
+    "doctor": "powershell -ExecutionPolicy Bypass -File scripts/doctor.ps1"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.86.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/noise": "4.0.551",
+    "@remotion/shapes": "4.0.551",
+    "@remotion/tailwind-v4": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "@remotion/zod-types": "4.0.551",
+    "dotenv": "^18.0.10",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "tailwindcss": "^4.1.0",
+    "three": "^0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^5.8.0"
+  }
+}

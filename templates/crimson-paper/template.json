@@ -1,0 +1,99 @@
+{
+  "slug": "crimson-paper",
+  "name": "Crimson Paper",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateCrimsonPaper",
+  "sourceFile": "src/templates/CrimsonPaper.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 3 (ivory and oxblood) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 18
+  },
+  "previewFrame": 66,
+  "bestFor": "Personal brand intros, finance, law, education, editorial biographies",
+  "visualLanguage": "Ivory paper and oxblood ink, nothing else. Portrait on a red block, engraved building, flag labels and handwriting.",
+  "palette": {
+    "paper": "#FBFBEA to #DEDFC8",
+    "ink": "#790004",
+    "engraving": "#6E6A4E at 30%"
+  },
+  "typography": "InterTight 700 for facts, Reenie Beanie for feelings",
+  "motionRules": [
+    "Two colours. Photos are pressed into the palette with greyscale plus sepia.",
+    "Labels enter pale and 7 degrees off axis, then snap square and saturate in 0.45s.",
+    "Text types at 24-34 characters a second, never fades in.",
+    "The pen says what the type cannot: one circle, one note, one arrow per scene.",
+    "Falling sheets are foreground only. They may cross the headline for under 0.3s."
+  ],
+  "avoid": [
+    "A third colour",
+    "Drop shadows on the paper itself",
+    "Handwriting longer than one line"
+  ],
+  "scenes": [
+    {
+      "name": "portrait",
+      "from": 0,
+      "to": 3,
+      "boardAt": 2.4,
+      "what": "Portrait rises out of a red block while a pen writes and circles the number"
+    },
+    {
+      "name": "tags",
+      "from": 3,
+      "to": 6,
+      "boardAt": 5.6,
+      "what": "Engraved institution, avatar slides over, flag labels snap square"
+    },
+    {
+      "name": "proof",
+      "from": 6,
+      "to": 9.6,
+      "boardAt": 9.0,
+      "what": "Prints slide into a grid, each fact re-frames a face"
+    },
+    {
+      "name": "split",
+      "from": 9.6,
+      "to": 15.1,
+      "boardAt": 14.6,
+      "what": "Two ideas part around a rule, camera picks one, pen note and brackets"
+    },
+    {
+      "name": "closer",
+      "from": 15.1,
+      "to": 18,
+      "boardAt": 17.5,
+      "what": "Headline holds still while blurred sheets fall past the lens"
+    }
+  ],
+  "props": {
+    "portrait": "PNG cut-out",
+    "photos": "3 images",
+    "penLine": "three parts, middle one is circled",
+    "name": "text",
+    "role": "text",
+    "tags": "up to 3",
+    "proof": "up to 3 x {big, small}",
+    "skills": "two lines",
+    "skillLabels": "two labels",
+    "penNote": "one line",
+    "closer": "small + big"
+  },
+  "exampleProps": {
+    "penLine": [
+      "I tried",
+      "12 tools",
+      "before this one."
+    ],
+    "name": "Studio Name",
+    "closer": [
+      "design habits",
+      "Better"
+    ]
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

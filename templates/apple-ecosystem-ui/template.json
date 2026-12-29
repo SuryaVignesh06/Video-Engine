@@ -1,0 +1,38 @@
+{
+  "slug": "apple-ecosystem-ui",
+  "name": "Apple Ecosystem Clean UI",
+  "category": "hybrid_ui_motion_graphics",
+  "compositionId": "TemplateAppleEcosystemUI",
+  "sourceFile": "src/templates/AppleEcosystemUI.tsx",
+  "referenceVideo": "From_Klickpin.com-_..._(3).mp4 & (4).mp4 [duplicate SHA256] (32.41s, 720x1280, 30fps)",
+  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "previewFrame": 18,
+  "palette": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "accentBlue": "#2563EB",
+    "accentGreen": "#22C55E",
+    "warmSunArc": "rgba(251,191,36,0.14)",
+    "inkPrimary": "#0F172A",
+    "inkMuted": "#94A3B8"
+  },
+  "typography": {
+    "display": "Plus Jakarta Sans (700-800)",
+    "body": "Inter (500-600)",
+    "meta": "JetBrains Mono"
+  },
+  "visualLanguage": [
+    "Airy luminous white canvas with golden radial sun-arc sweeps and soft sky-blue ambient glow",
+    "Interactive Google-style search bar pill + AI Overview answer card",
+    "Blue/green/white Apple Silicon bento spec grid (40% faster, chip card, 24GB unified memory)",
+    "3D tilted dual floating glass device cards with crisp pointer cursor",
+    "Split minimal editorial statement ('Almost . Addictive.') + optional keynote B-roll cut"
+  ],
+  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_UI + EASE_OUT_EXPO", "aslSec": 1.9 },
+  "audioGuide": {
+    "voiceStyle": "Clean confident tech narrator VO (-14 LUFS)",
+    "sfx": ["shield_flicker (cursor clicks & ticks)", "sand_shift (card slide)", "ground_pulse (metric pop)", "storm_wall (3D transition)"],
+    "bgmMood": "Chill glossy melodic synth / modern tech pulse (-23 dB ducked)"
+  },
+  "bestFor": ["SaaS & tech product demos", "App feature launches", "Ecosystem/workflow breakdowns", "Website showreels"]
+}

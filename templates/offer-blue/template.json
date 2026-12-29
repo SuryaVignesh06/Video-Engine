@@ -1,0 +1,115 @@
+{
+  "slug": "offer-blue",
+  "name": "Offer Blue",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateOfferBlue",
+  "sourceFile": "src/templates/OfferBlue.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 8 (white with one blue) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 20
+  },
+  "previewFrame": 588,
+  "bestFor": "Offer breakdowns, pricing lessons, coaching and course promos",
+  "visualLanguage": "White wall and a single blue in three tints. A checkout button, payment pings, a price ladder, a three-step loop and a pyramid.",
+  "palette": {
+    "blue": "#1B57C4",
+    "light": "#3E8DEE",
+    "deep": "#133F8B",
+    "flash": "#27F06A"
+  },
+  "typography": "InterTight 600-700",
+  "motionRules": [
+    "One hue. Rank by tint: darkest is the base, lightest is the top.",
+    "The counter stops at the milestone for 0.35s before it goes on. The stop is the point.",
+    "Notices: near ones are large and blurred, far ones small and sharp.",
+    "Ladder camera moves one step per price, passed prices shrink by a fifth and lose 42% opacity a step.",
+    "The pyramid builds from the bottom up, labels come from the top down."
+  ],
+  "avoid": [
+    "Red or green anywhere except the one flash",
+    "A real payment brand on fake notices",
+    "More than five prices"
+  ],
+  "scenes": [
+    {
+      "name": "button",
+      "from": 0,
+      "to": 3.1,
+      "boardAt": 2.0,
+      "what": "Amount climbs, stalls on the milestone, flashes green, climbs again"
+    },
+    {
+      "name": "pings",
+      "from": 3.1,
+      "to": 5.8,
+      "boardAt": 5.0,
+      "what": "Payment notices land at different distances from the lens"
+    },
+    {
+      "name": "caption",
+      "from": 5.8,
+      "to": 8.2,
+      "boardAt": 7.8,
+      "what": "Full-sentence caption, one word gets the blue block"
+    },
+    {
+      "name": "ladder",
+      "from": 8.2,
+      "to": 11,
+      "boardAt": 10.7,
+      "what": "Prices ride one line, the current price is always in the centre"
+    },
+    {
+      "name": "loop",
+      "from": 11,
+      "to": 14.3,
+      "boardAt": 14.0,
+      "what": "Three arcs draw a loop around \"3 steps\", pen adds why"
+    },
+    {
+      "name": "bar",
+      "from": 14.3,
+      "to": 16,
+      "boardAt": 15.5,
+      "what": "Title bar for the next chapter"
+    },
+    {
+      "name": "pyramid",
+      "from": 16,
+      "to": 20,
+      "boardAt": 19.5,
+      "what": "Slanted slabs drop in from the base, labels, then the audience"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "button": "{over, label, value, stopAt, cta}",
+    "pings": "{app, text}",
+    "caption": "line, *highlight*",
+    "ladder": "3-5 numbers",
+    "loop": "{over, title, pen}",
+    "bar": "line",
+    "pyramid": "3 labels, top to bottom",
+    "people": "up to 3"
+  },
+  "exampleProps": {
+    "button": {
+      "over": "What one reel should cost",
+      "label": "Amount",
+      "value": 900,
+      "stopAt": 500,
+      "cta": "Book the edit"
+    },
+    "ladder": [
+      100,
+      300,
+      900
+    ],
+    "bar": "The reel price pyramid"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

@@ -1,0 +1,19 @@
+{
+  "promise": [
+    "give me",
+    "60 seconds"
+  ],
+  "chart": {
+    "label": "Views this month",
+    "value": 250000,
+    "ticks": [
+      "Live",
+      "1W",
+      "1M",
+      "3M",
+      "6M",
+      "1Y",
+      "All"
+    ]
+  }
+}

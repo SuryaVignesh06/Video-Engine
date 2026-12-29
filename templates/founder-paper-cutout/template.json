@@ -1,0 +1,39 @@
+{
+  "slug": "founder-paper-cutout",
+  "name": "Founder Paper Cutout Essay",
+  "category": "pure_motion_graphics",
+  "compositionId": "TemplateFounderPaperCutout",
+  "sourceFile": "src/templates/FounderPaperCutout.tsx",
+  "referenceVideo": "From_Klickpin.com-_..._(1).mp4 (80.11s, 720x1280, 30fps)",
+  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "previewFrame": 18,
+  "palette": {
+    "background": "#FBFBFB",
+    "surface": "#FFFFFF",
+    "inkPrimary": "#111827",
+    "inkSecondary": "#4B5563",
+    "badgeActive": "#111827",
+    "badgeMuted": "#6B7280",
+    "border": "#E5E7EB"
+  },
+  "typography": {
+    "display": "Plus Jakarta Sans (700-800)",
+    "scriptAccent": "Playfair Display Italic (600)",
+    "body": "Inter (400-500)",
+    "meta": "JetBrains Mono (500)"
+  },
+  "visualLanguage": [
+    "Gallery-white paper stage with subtle dot texture and charcoal organic ink corner blobs",
+    "Monochrome grayscale founder/thinker cutouts and rounded photo cards with deep soft shadows",
+    "Numbered charcoal circle badges (1, 2, 3) with active/inactive depth hierarchy",
+    "Dashed curved SVG connector arrows guiding narrative steps",
+    "Editorial sans + italic serif contrast ('is TechEdge', 'is Market Edge')"
+  ],
+  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_UI + EASE_OUT_EXPO", "aslSec": 2.6 },
+  "audioGuide": {
+    "voiceStyle": "Crisp documentary storyteller VO (-14 LUFS)",
+    "sfx": ["ground_pulse (badge pop)", "sand_shift (paper card slide)", "shield_flicker (step click)"],
+    "bgmMood": "Minimal investigative plucks / subtle pulsing documentary bed (-24 dB ducked)"
+  },
+  "bestFor": ["Founder breakdowns", "Startup essays", "3-step educational frameworks", "Business storytelling"]
+}

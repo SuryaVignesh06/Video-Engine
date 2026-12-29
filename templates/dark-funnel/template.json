@@ -1,0 +1,104 @@
+{
+  "slug": "dark-funnel",
+  "name": "Dark Funnel",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateDarkFunnel",
+  "sourceFile": "src/templates/DarkFunnel.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 2 (near-black silver) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 17
+  },
+  "previewFrame": 254,
+  "bestFor": "Premium offers, finance, B2B sales explainers",
+  "visualLanguage": "Near-black with silver line work and a single green dot. A line becomes a ring, the ring becomes a funnel and the camera dives in.",
+  "palette": {
+    "field": "#0A0C0B",
+    "silver": "#FFFFFF to #BFC3C3",
+    "lines": "#D9DEDC",
+    "live dot": "#22D34F"
+  },
+  "typography": "InterTight 700, small line at 58px over a big line at 190px, left edges aligned",
+  "motionRules": [
+    "One colour only, and it means \"live\". Everything else is grey.",
+    "The chart is visible as a shadow from the first frame. Light reveals it, it does not grow.",
+    "Counter digits stay blurred from the right until the value settles, 1.7s.",
+    "Each shape is made from the previous one: line to ring to funnel to inside.",
+    "The dive takes 0.75s with blur only in the middle of the move."
+  ],
+  "avoid": [
+    "Neon colours",
+    "A second accent",
+    "Income claims the client cannot prove"
+  ],
+  "scenes": [
+    {
+      "name": "promise",
+      "from": 0,
+      "to": 1.9,
+      "boardAt": 1.4,
+      "what": "Small line, then the big line under it"
+    },
+    {
+      "name": "chart",
+      "from": 1.7,
+      "to": 4.5,
+      "boardAt": 4.0,
+      "what": "Counter with soft trailing digits, light runs along the ridge"
+    },
+    {
+      "name": "orbit",
+      "from": 4.5,
+      "to": 6.8,
+      "boardAt": 6.3,
+      "what": "People drift on two orbits, green dot goes live"
+    },
+    {
+      "name": "rings",
+      "from": 6.8,
+      "to": 13.3,
+      "boardAt": 12.7,
+      "what": "Line, ring, funnel, dive, two orbs and their amounts"
+    },
+    {
+      "name": "nos",
+      "from": 13.3,
+      "to": 17,
+      "boardAt": 16.4,
+      "what": "Three objections slide in from alternating sides"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "promise": "small + big line",
+    "chart": "{label, value, ticks[7]}",
+    "orbit": "small + big",
+    "funnel": "small + big",
+    "inside": "small + big",
+    "amounts": "two numbers",
+    "nos": "3 x {title, note}"
+  },
+  "exampleProps": {
+    "promise": [
+      "give me",
+      "60 seconds"
+    ],
+    "chart": {
+      "label": "Views this month",
+      "value": 250000,
+      "ticks": [
+        "Live",
+        "1W",
+        "1M",
+        "3M",
+        "6M",
+        "1Y",
+        "All"
+      ]
+    }
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

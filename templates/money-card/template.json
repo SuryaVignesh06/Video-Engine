@@ -1,0 +1,102 @@
+{
+  "slug": "money-card",
+  "name": "Money Card",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateMoneyCard",
+  "sourceFile": "src/templates/MoneyCard.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 4 (white and black UI) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 19
+  },
+  "previewFrame": 57,
+  "bestFor": "Business coaching, creator income, marketing offers",
+  "visualLanguage": "Clean white and black interface cards. A counter card, a wrong-versus-right pair, yellow captions, a torn paper bundle and answers that reveal one by one.",
+  "palette": {
+    "ground": "studio white / #0B0C0B",
+    "pill": "#020202",
+    "soft shapes": "#C0D8F8 on #E9EFFC",
+    "caption": "#FFD91C",
+    "secret": "#7A1E88",
+    "answer": "#1E62E8 to #0E3FB4"
+  },
+  "typography": "InterTight 600-700, tabular numbers",
+  "motionRules": [
+    "Words alternate direction: odd from below, even from above, 0.12s apart, inside a masked pill.",
+    "The lunge zoom happens once, 0.5s. The red flash comes when the counter stops.",
+    "Wrong answers turn dark, the right answer turns blue and grows 5%.",
+    "Hide the answers behind blur until their turn so the viewer keeps guessing.",
+    "Progress bar goes red to green and stops short of the goal."
+  ],
+  "avoid": [
+    "More than one yellow caption at a time",
+    "Fake bank or payment screens with a real logo",
+    "Income figures that are not true"
+  ],
+  "scenes": [
+    {
+      "name": "counter",
+      "from": 0,
+      "to": 3,
+      "boardAt": 2.0,
+      "what": "Card counts up on black, camera lunges, number flashes red"
+    },
+    {
+      "name": "verdict",
+      "from": 3,
+      "to": 6.6,
+      "boardAt": 6.2,
+      "what": "Wrong pill, then right pill, words dropping in from above and below"
+    },
+    {
+      "name": "proof",
+      "from": 6.6,
+      "to": 9.2,
+      "boardAt": 8.6,
+      "what": "Two clips in a panel with a yellow caption bar"
+    },
+    {
+      "name": "secret",
+      "from": 9.1,
+      "to": 12.2,
+      "boardAt": 11.8,
+      "what": "Torn paper bundle, two words circled in pen"
+    },
+    {
+      "name": "search",
+      "from": 12.2,
+      "to": 15.1,
+      "boardAt": 14.6,
+      "what": "Question types into a search bar under a selected amount"
+    },
+    {
+      "name": "options",
+      "from": 15.1,
+      "to": 19,
+      "boardAt": 18.5,
+      "what": "Blurred answers sharpen one at a time, the last one wins"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "card": "{label, value, goalLabel, goal, progress 0-1, chip, button}",
+    "wrong": "line",
+    "right": "line",
+    "caption": "line, *bold part*",
+    "secret": "2 words",
+    "secretLine": "line",
+    "badge": "text",
+    "search": "question",
+    "options": "3 x {title, note}, last is the answer"
+  },
+  "exampleProps": {
+    "wrong": "You are not slow.",
+    "right": "You are editing without a system.",
+    "secret": "one template",
+    "badge": "10 hours"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

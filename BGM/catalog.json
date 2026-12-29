@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Background music catalog for the Antigravity Video Editing Engine. Drop songs into BGM/ and ask to index them for automatic mood/BPM matching and sidechain ducking.",
+  "tracks": []
+}

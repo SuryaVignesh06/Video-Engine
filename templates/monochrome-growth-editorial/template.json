@@ -1,0 +1,37 @@
+{
+  "slug": "monochrome-growth-editorial",
+  "name": "Monochrome Growth Editorial",
+  "category": "pure_motion_graphics",
+  "compositionId": "TemplateMonochromeGrowth",
+  "sourceFile": "src/templates/MonochromeGrowthEditorial.tsx",
+  "referenceVideo": "From_Klickpin.com-_..._(2).mp4 (35.63s, 640x1136, 30fps — Solution Wagon)",
+  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "previewFrame": 18,
+  "palette": {
+    "backgroundLight": "#F6F4F0 -> #CFCBC3 (radial)",
+    "backgroundDarkEnd": "#1C1C1F -> #070708",
+    "inkPrimary": "#141414",
+    "inkMuted": "#52525B",
+    "chromeAccent": "#D4D4D8"
+  },
+  "typography": {
+    "wordmark": "Syne (800, 0.12em tracking)",
+    "headline": "Plus Jakarta Sans (800, -0.045em)",
+    "body": "Inter (500)",
+    "meta": "JetBrains Mono"
+  },
+  "visualLanguage": [
+    "Warm alabaster studio radial gradient with millimeter square grid",
+    "Sculpted metallic chrome corner ribbons and persistent top-center brand wordmark",
+    "Stark monochrome surrealist metaphors (perspective chessboard + king, paper boats, boardroom)",
+    "Numbered crisp translucent pillar strips (Demand Clarity, Conversion Systems)",
+    "Inverted jet-black end-card logo reveal with concentric whisper ripple rings"
+  ],
+  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_EDITORIAL + EASE_OUT_EXPO", "aslSec": 2.2 },
+  "audioGuide": {
+    "voiceStyle": "Deep authoritative baritone VO (-14 LUFS)",
+    "sfx": ["ground_crack (headline/end-card slam)", "rotor_pulse (tension rumble bed, HPF 32Hz)", "storm_wall (scene wipe)", "shield_flicker (tick)"],
+    "bgmMood": "Dark minimal cinematic percussion / low cello pulse (-24 dB ducked)"
+  },
+  "bestFor": ["Agency positioning manifestos", "B2B growth reels", "High-authority brand intros", "Contrarian takes"]
+}

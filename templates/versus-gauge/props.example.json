@@ -1,0 +1,20 @@
+{
+  "a": {
+    "name": "Camera A",
+    "claim": "(A) costs double",
+    "but": "but stays in the bag."
+  },
+  "b": {
+    "name": "Phone",
+    "claim": "(B) is always there",
+    "but": "but needs good light."
+  },
+  "question": [
+    "Which one will get you more",
+    "views"
+  ],
+  "money": [
+    12000,
+    94000
+  ]
+}

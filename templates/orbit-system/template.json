@@ -1,0 +1,103 @@
+{
+  "slug": "orbit-system",
+  "name": "Orbit System",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateOrbitSystem",
+  "sourceFile": "src/templates/OrbitSystem.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 9 (slate blue, German) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 20
+  },
+  "previewFrame": 225,
+  "bestFor": "Agency and SaaS problem-to-solution explainers, process films",
+  "visualLanguage": "Calm slate blue with a steady subtitle. Separate services orbit one team, a claim is crossed out and corrected, then one connected circuit replaces it all.",
+  "palette": {
+    "field": "#131638 to #454867",
+    "nodes": "#FFFFFF to #C9CEF5",
+    "falling line": "#FF3448",
+    "subtitle": "rgba(12,14,30,.72)"
+  },
+  "typography": "InterTight 500-700",
+  "motionRules": [
+    "The subtitle never moves. It carries the full sentence so the graphics can stay short.",
+    "Inner orbits are faster than outer ones. All turn the same way.",
+    "Not and but share one layout. Only the icon and the last two words change.",
+    "New cards enter on the right and push older ones left.",
+    "Wires draw first, pulses run after, camera follows the pulse."
+  ],
+  "avoid": [
+    "More than three planets",
+    "Red outside the falling line",
+    "Moving the subtitle for a graphic"
+  ],
+  "scenes": [
+    {
+      "name": "trend",
+      "from": 0,
+      "to": 2.8,
+      "boardAt": 2.4,
+      "what": "Glass panel stands behind the speaker with a falling red line"
+    },
+    {
+      "name": "orbit",
+      "from": 2.8,
+      "to": 7.9,
+      "boardAt": 7.3,
+      "what": "Services join their orbits, camera dives to the centre"
+    },
+    {
+      "name": "cards",
+      "from": 7.9,
+      "to": 11.1,
+      "boardAt": 10.8,
+      "what": "Three glass cards push each other along the lower third"
+    },
+    {
+      "name": "not",
+      "from": 11.1,
+      "to": 12.9,
+      "boardAt": 12.6,
+      "what": "Crossed-out claim with selection handles"
+    },
+    {
+      "name": "but",
+      "from": 12.9,
+      "to": 14.6,
+      "boardAt": 14.3,
+      "what": "The correction, same place, same size"
+    },
+    {
+      "name": "circuit",
+      "from": 14.6,
+      "to": 20,
+      "boardAt": 18.2,
+      "what": "Dots become a gear, wires run from the first stop to the last"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "subs": "6 subtitle lines",
+    "trend": "1 word",
+    "planets": "3 labels",
+    "core": "small + big",
+    "cards": "3 lines",
+    "not": "line, *framed part*",
+    "but": "line, *framed part*",
+    "from": "small + big",
+    "to": "small + big"
+  },
+  "exampleProps": {
+    "trend": "Reach",
+    "planets": [
+      "1. SHOOT",
+      "2. EDIT",
+      "3. POST"
+    ],
+    "not": "This is not a *content problem.*"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "depth-text",
+  "name": "Depth Text",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateDepthText",
+  "sourceFile": "src/templates/DepthText.tsx",
+  "referenceVideo": "joshua.esca 3D-text tutorial (94.2s, 720x540, 30fps)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 14
+  },
+  "previewFrame": 255,
+  "bestFor": "Talking-head hooks where the words should feel filmed in the room",
+  "visualLanguage": "Warm, dark room. Cream glowing words hang at different distances from the lens, some behind the head, and go soft when they leave the focal plane.",
+  "palette": {
+    "words": "#FFF6E6",
+    "halo": "rgba(255,214,150,.55)",
+    "grade": "warmNight: background about 1.5 stops under the face",
+    "iris": "violetNight inside a black iris"
+  },
+  "typography": "InterTight 700 at -0.05em, one Instrument Serif italic word per sentence at 1.2-1.6x size",
+  "motionRules": [
+    "Words are born close to the lens (35% of their final distance) and fly back to their mark in 0.55s on the camera-pull curve (0.08, 0.82, 0.17, 1).",
+    "Leave 0.14-0.17s between words. Match real word times when there is a voice-over.",
+    "Blur is distance from focus, never decoration: blur = aperture x |depth - focus| / depth.",
+    "Camera never stops: 35mm-equivalent lens, fast start, long tail, then a slow drift.",
+    "One word per shot goes behind the head. It must still be readable with the head in front.",
+    "Swaps keep the big word perfectly still. Only the small word changes, 0.95s each."
+  ],
+  "avoid": [
+    "More than nine words in the ring",
+    "Two accent words in one sentence",
+    "Blur on a word the viewer still has to read"
+  ],
+  "scenes": [
+    {
+      "name": "hook",
+      "from": 0,
+      "to": 2.2,
+      "boardAt": 1.6,
+      "what": "Whip-pan settles on the face, three words land at three depths, first one behind the head"
+    },
+    {
+      "name": "ring",
+      "from": 2.2,
+      "to": 5.2,
+      "boardAt": 4.4,
+      "what": "A sentence orbits the speaker, each word turned to follow the ring, camera backs away"
+    },
+    {
+      "name": "big-1",
+      "from": 5.2,
+      "to": 6.9,
+      "boardAt": 6.6,
+      "what": "One giant word behind the head, the thought finishes on the chest"
+    },
+    {
+      "name": "big-2",
+      "from": 6.9,
+      "to": 9.2,
+      "boardAt": 8.6,
+      "what": "Giant NO stays locked while the italic word under it swaps on the beat"
+    },
+    {
+      "name": "iris",
+      "from": 9.2,
+      "to": 11.2,
+      "boardAt": 10.9,
+      "what": "Room closes to a soft circle, words invert what they cross"
+    },
+    {
+      "name": "scatter",
+      "from": 11.2,
+      "to": 14,
+      "boardAt": 13.4,
+      "what": "Closing sentence spread around the body, focus racks to the last word"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot: bg clip, fg alpha clip, startSec, faceX",
+    "hook": "three words",
+    "ring": "5-9 words",
+    "bigOne": "2-5 letters",
+    "bigOneLine": "short line, *accent*",
+    "bigTwo": "2-4 letters",
+    "bigTwoSwaps": "words that replace each other",
+    "iris": "up to 6 words, third is the big one",
+    "outro": "up to 8 words"
+  },
+  "exampleProps": {
+    "hook": [
+      "you",
+      "are",
+      "early"
+    ],
+    "bigOne": "Stop",
+    "bigOneLine": "and *read* this",
+    "bigTwo": "NO",
+    "bigTwoSwaps": [
+      "agency",
+      "budget"
+    ]
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

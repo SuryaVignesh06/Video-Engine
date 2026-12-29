@@ -1,0 +1,97 @@
+{
+  "slug": "podcast-glow",
+  "name": "Podcast Glow",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplatePodcastGlow",
+  "sourceFile": "src/templates/PodcastGlow.tsx",
+  "referenceVideo": "Pixallow raw-vs-edit podcast reel (16.8s, 720x960, 29.97fps)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 16
+  },
+  "previewFrame": 30,
+  "bestFor": "Podcast clips, coaching clips, fitness and education hooks",
+  "visualLanguage": "Violet night grade. Tall condensed titles glow behind the head, a glass pill carries the promise, and the host shrinks into a floating window.",
+  "palette": {
+    "accent": "#4A55F0",
+    "pill": "#4A55F0 to #2B34B8",
+    "title": "white to lilac gradient",
+    "trend icon": "#5CFF9D",
+    "card": "#2F6BFF to #0B2FB5"
+  },
+  "typography": "Bebas Neue for power, Pinyon Script for the soft words",
+  "motionRules": [
+    "Behind-head titles rise from 35% to 100% opacity in 0.7s and stay about as wide as 60% of the frame.",
+    "Lower-third words rise half their height out of blur, one every 0.22-0.27s.",
+    "When a side graphic appears, the camera slides the face away first. The zoom grows with the slide so no edge shows.",
+    "The pill grows before its text. Text 0.65s later, icon 0.5s after that, then one light sweep.",
+    "The card opens exactly under the cursor and stops when the cursor lets go."
+  ],
+  "avoid": [
+    "Script font for more than four words",
+    "Glow on the lower-third and the title together",
+    "Text across the mouth"
+  ],
+  "scenes": [
+    {
+      "name": "title",
+      "from": 0,
+      "to": 3.6,
+      "boardAt": 1.1,
+      "what": "Condensed title glows behind the head, then the lower line rises word by word"
+    },
+    {
+      "name": "pill",
+      "from": 3.6,
+      "to": 6.2,
+      "boardAt": 5.8,
+      "what": "Camera pushes aside, glass pill stretches out of a droplet"
+    },
+    {
+      "name": "ask",
+      "from": 6.2,
+      "to": 8.9,
+      "boardAt": 8.3,
+      "what": "Question below, answer word behind the head"
+    },
+    {
+      "name": "pip",
+      "from": 8.9,
+      "to": 12.3,
+      "boardAt": 11.6,
+      "what": "Host shrinks to a glowing window over footage, script plus condensed lockup"
+    },
+    {
+      "name": "card",
+      "from": 12.3,
+      "to": 16,
+      "boardAt": 15.5,
+      "what": "A hand cursor drags open a card with a falling line"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "accent": "hex",
+    "broll": "image or clip for the pool shot",
+    "title": "one word, 5-9 letters",
+    "lower": "line",
+    "want": "line above the pill",
+    "pill": "2-3 words",
+    "ask": "line",
+    "askBig": "two words",
+    "pip": "{script, big, tail}",
+    "side": "3 words",
+    "card": "1 word"
+  },
+  "exampleProps": {
+    "title": "RUNNERS",
+    "lower": "NEVER TRAIN THE RIGHT WAY",
+    "pill": "RUN FASTER",
+    "card": "PACE"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "qaNote": "The palette is blue or purple on purpose: run qa_gate.mjs with --allow-blue-purple \"template palette\"."
+}

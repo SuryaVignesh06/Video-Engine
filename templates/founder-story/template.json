@@ -1,0 +1,171 @@
+{
+  "slug": "founder-story",
+  "name": "Founder Story",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateFounderStory",
+  "sourceFile": "src/templates/FounderStory.tsx",
+  "referenceVideo": "Zappos founder story (49.0s, 736x414, 30fps, voice-over + music, about 40 shots, 1.2s average)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 24
+  },
+  "previewFrame": 405,
+  "bestFor": "Voice-over stories, business case studies, \"here is how you do it\" explainers",
+  "visualLanguage": "White studio wall, black flips and one violet. Photos, a newspaper page, a year on a timeline and three numbered steps, cut at word speed.",
+  "palette": {
+    "accent": "#7C5BAE",
+    "highlight": "#5F4598",
+    "wall": "#F1F1F1",
+    "ink": "#0B0B0B",
+    "pill": "#222222"
+  },
+  "typography": "Host Grotesk 500-600 for narration, Source Serif 4 for the article",
+  "motionRules": [
+    "Cut every 0.8-1.4s. Words inside a shot come every 0.15-0.30s.",
+    "Change the ground (white, black, photo) at least every third shot.",
+    "The tile shutter is a 3x3 grid. Each tile lives about 0.16s and they never all show at once.",
+    "A redaction block sits where the word will be for 0.13s, then the word is simply there.",
+    "Steps repeat exactly: numeral 0.5s, ribbon wipe 0.42s, numeral drops to 25% opacity.",
+    "Negative flash: a photo may enter inverted for a few frames. Keep it to one scene."
+  ],
+  "avoid": [
+    "Two accent hues",
+    "Leaving a full sentence on screen during fast narration",
+    "Inventing a newspaper quote about a real person or company"
+  ],
+  "scenes": [
+    {
+      "name": "open",
+      "from": 0,
+      "to": 1,
+      "boardAt": 0.5,
+      "what": "One word per frame over a blown-up photo, white tiles shutter it away"
+    },
+    {
+      "name": "polaroid",
+      "from": 1,
+      "to": 2.1,
+      "boardAt": 1.8,
+      "what": "Overexposed print cools down over a blurred black-and-white of itself"
+    },
+    {
+      "name": "blocked",
+      "from": 2.1,
+      "to": 3.2,
+      "boardAt": 3.0,
+      "what": "A solid block leads each word, photo sits between the two"
+    },
+    {
+      "name": "slate",
+      "from": 3.2,
+      "to": 5,
+      "boardAt": 4.3,
+      "what": "Black slate, one word at a time, the key word swells"
+    },
+    {
+      "name": "wall",
+      "from": 5,
+      "to": 7,
+      "boardAt": 6.6,
+      "what": "Evidence photos pop in through their negatives around one sentence"
+    },
+    {
+      "name": "year",
+      "from": 7,
+      "to": 9,
+      "boardAt": 7.7,
+      "what": "Year rides a hairline timeline until a print covers it"
+    },
+    {
+      "name": "flip",
+      "from": 9,
+      "to": 10.7,
+      "boardAt": 10.2,
+      "what": "Black and white swap on every word through a box wipe"
+    },
+    {
+      "name": "ghost",
+      "from": 10.7,
+      "to": 12.1,
+      "boardAt": 11.6,
+      "what": "10 years later, echoed as a giant ghost word"
+    },
+    {
+      "name": "article",
+      "from": 12.1,
+      "to": 14.2,
+      "boardAt": 13.5,
+      "what": "Headline marked stop-start like a real hand"
+    },
+    {
+      "name": "money",
+      "from": 14.2,
+      "to": 15.8,
+      "boardAt": 15.5,
+      "what": "Counter condenses out of blur into the final figure"
+    },
+    {
+      "name": "step-1",
+      "from": 15.8,
+      "to": 18.2,
+      "boardAt": 16.9,
+      "what": "Numeral alone, then a ribbon demotes it to a ghost and tags pop"
+    },
+    {
+      "name": "step-2",
+      "from": 18.2,
+      "to": 19.7,
+      "boardAt": 19.3,
+      "what": "Same device, same position"
+    },
+    {
+      "name": "step-3",
+      "from": 19.7,
+      "to": 21.2,
+      "boardAt": 20.8,
+      "what": "Same device, same position"
+    },
+    {
+      "name": "recap",
+      "from": 21.2,
+      "to": 22,
+      "boardAt": 21.5,
+      "what": "Prints flip past in a fast stack"
+    },
+    {
+      "name": "end",
+      "from": 22,
+      "to": 24,
+      "boardAt": 23.4,
+      "what": "Final instruction, one word at a time, over a ghost word"
+    }
+  ],
+  "props": {
+    "accent": "hex",
+    "photos": "8 images",
+    "openWords": "spoken opening",
+    "polaroid": "left and right word",
+    "blocked": "left and right word",
+    "slate": "line, *accent*",
+    "wall": "line, *accent*",
+    "year": "text",
+    "flip": "one word per flip",
+    "ghost": "number + two words",
+    "article": "date, headline, body[]",
+    "money": "number",
+    "steps": "3 x {text, tags[]}",
+    "endLine": "4 words",
+    "endGhost": "1 word"
+  },
+  "exampleProps": {
+    "accent": "#C8402F",
+    "year": "2019",
+    "money": 4500000,
+    "endLine": "ship it this friday",
+    "endGhost": "ship"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "versus-gauge",
+  "name": "Versus Gauge",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateVersusGauge",
+  "sourceFile": "src/templates/VersusGauge.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 6 (blue gauge) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 17
+  },
+  "previewFrame": 405,
+  "bestFor": "Comparisons, A-or-B questions, \"which one wins\" hooks",
+  "visualLanguage": "A two-sided dial closes around the speaker. The camera argues for A, then B, then asks the viewer.",
+  "palette": {
+    "dial": "#0B2BC8 to #F2F6FC",
+    "night": "#03050D",
+    "ink": "#0A1E63",
+    "winner": "#7FB0FF"
+  },
+  "typography": "InterTight 700, claim at 92px over a 46px \"but\"",
+  "motionRules": [
+    "One object for 14 seconds. The camera moves, the dial does not change.",
+    "The needle overshoots and settles every time the camera lands.",
+    "The side not being discussed drops to 62% opacity.",
+    "Icons pop 0.3s apart, one for each spoken item.",
+    "Give both sides one strength and one weakness, in that order."
+  ],
+  "avoid": [
+    "More than two sides",
+    "Showing the answer before the question",
+    "Notes falling for longer than 1.5s"
+  ],
+  "scenes": [
+    {
+      "name": "dial-open",
+      "from": 0,
+      "to": 2,
+      "boardAt": 0.6,
+      "what": "Two wedges fly in around the live speaker and close like a door"
+    },
+    {
+      "name": "dial-a",
+      "from": 2,
+      "to": 6,
+      "boardAt": 5.4,
+      "what": "Camera slides to A, claim, but, five icons"
+    },
+    {
+      "name": "dial-b",
+      "from": 6,
+      "to": 9.6,
+      "boardAt": 9.0,
+      "what": "Camera swings to B, claim and but"
+    },
+    {
+      "name": "dial-question",
+      "from": 9.6,
+      "to": 14.2,
+      "boardAt": 13.6,
+      "what": "Back to centre, counters race, the big word lands with falling notes"
+    },
+    {
+      "name": "verdict",
+      "from": 14.2,
+      "to": 17,
+      "boardAt": 16.2,
+      "what": "Back to the speaker for the answer"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "a": "{name, claim, but}",
+    "b": "{name, claim, but}",
+    "question": "small line + big word",
+    "money": "two numbers, second one is highlighted",
+    "verdict": "line"
+  },
+  "exampleProps": {
+    "a": {
+      "name": "Camera A",
+      "claim": "(A) costs double",
+      "but": "but stays in the bag."
+    },
+    "b": {
+      "name": "Phone",
+      "claim": "(B) is always there",
+      "but": "but needs good light."
+    },
+    "question": [
+      "Which one will get you more",
+      "views"
+    ],
+    "money": [
+      12000,
+      94000
+    ]
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}

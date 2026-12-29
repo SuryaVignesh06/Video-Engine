@@ -1,0 +1,88 @@
+{
+  "slug": "big-number",
+  "name": "Big Number",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateBigNumber",
+  "sourceFile": "src/templates/BigNumber.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 7 (violet statistic) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 17
+  },
+  "previewFrame": 195,
+  "bestFor": "Authority intros, milestones, channel trailers",
+  "visualLanguage": "Violet dark field with one number that fills the screen, pulls back, lights up and gets a pen note. Ends by pulling the shot into a video player.",
+  "palette": {
+    "accent": "#5B3FC4",
+    "field": "#07040F, glow #2B1A56",
+    "pills": "#FFFFFF to #E4E1F2",
+    "player": "#0E0F0E"
+  },
+  "typography": "InterTight 700, number up to 330px",
+  "motionRules": [
+    "Digits arrive as a wave from below, 0.06s apart, each turning a few degrees.",
+    "Fill the frame first, pull back to 70% second, highlight third. Never all together.",
+    "Pen note names what the number counts. Icons orbit the note, not the number.",
+    "Pills come 0.3s apart, left to right, top row first.",
+    "The player pull-out ends the intro: 0.9s, then the title types."
+  ],
+  "avoid": [
+    "Two hero numbers",
+    "A number without a unit",
+    "A real platform logo in the player"
+  ],
+  "scenes": [
+    {
+      "name": "intro",
+      "from": 0,
+      "to": 2.2,
+      "boardAt": 1.7,
+      "what": "Sentence runs behind the head"
+    },
+    {
+      "name": "hero",
+      "from": 2.2,
+      "to": 6.8,
+      "boardAt": 6.3,
+      "what": "Avatars, digit wave, pull back, highlight, pen note, icons"
+    },
+    {
+      "name": "pills",
+      "from": 6.8,
+      "to": 10.2,
+      "boardAt": 9.6,
+      "what": "Six proof pills tumble into a grid"
+    },
+    {
+      "name": "player",
+      "from": 10.2,
+      "to": 17,
+      "boardAt": 15.4,
+      "what": "Side lockup, then the whole shot becomes a video page"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "accent": "hex",
+    "avatar": "image",
+    "intro": "line",
+    "lead": "line",
+    "number": "text, up to 12 characters",
+    "pen": "2 words",
+    "pills": "6 x {title, note}",
+    "side": "{top, mid, number}",
+    "videoTitle": "line",
+    "channel": "text"
+  },
+  "exampleProps": {
+    "number": "1,250,000",
+    "pen": "minutes watched",
+    "lead": "This channel reached",
+    "videoTitle": "Everything we learned in one video."
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "qaNote": "The palette is blue or purple on purpose: run qa_gate.mjs with --allow-blue-purple \"template palette\"."
+}

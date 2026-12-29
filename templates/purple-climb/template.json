@@ -1,0 +1,92 @@
+{
+  "slug": "purple-climb",
+  "name": "Purple Climb",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplatePurpleClimb",
+  "sourceFile": "src/templates/PurpleClimb.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 5 (purple growth line) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 19
+  },
+  "previewFrame": 345,
+  "bestFor": "Growth stories, agency and freelancer journeys, before and after",
+  "visualLanguage": "Deep plum night. The camera rides the tip of a growth line, a job title is struck out by hand and a light-drawn key turns.",
+  "palette": {
+    "night": "#0B000F",
+    "glow": "#310A3B",
+    "accent": "#C04BD0",
+    "light": "#E9CFEA"
+  },
+  "typography": "InterTight 700, Reenie Beanie for the correction",
+  "motionRules": [
+    "The tip of the line stays nearly still on screen. The world moves under it.",
+    "Pull back only after the first value lands, then show the axes.",
+    "Second line starts slower and ends higher. Dim the first line to 55%.",
+    "Bars are 0.14s apart with one tick each.",
+    "Strike-through draws in 0.45s, the pen writes the correction 0.4s later."
+  ],
+  "avoid": [
+    "Two bloom elements at once",
+    "Axis numbers nobody will read",
+    "Growth numbers that are not real"
+  ],
+  "scenes": [
+    {
+      "name": "hook",
+      "from": 0,
+      "to": 2.3,
+      "boardAt": 1.8,
+      "what": "Two-line lockup beside the face with bloom"
+    },
+    {
+      "name": "profile",
+      "from": 2.2,
+      "to": 6,
+      "boardAt": 5.4,
+      "what": "Profile, macro push, old title struck out and rewritten"
+    },
+    {
+      "name": "path",
+      "from": 6,
+      "to": 12.2,
+      "boardAt": 11.6,
+      "what": "Camera locked to the line tip, pull back, second line overtakes"
+    },
+    {
+      "name": "bars",
+      "from": 12.2,
+      "to": 16.6,
+      "boardAt": 16.1,
+      "what": "Bars sprout in time with the counter, then the time frame is circled"
+    },
+    {
+      "name": "key",
+      "from": 16.6,
+      "to": 19,
+      "boardAt": 18.4,
+      "what": "Key turns once, its label arrives"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "accent": "hex, recolours glow and bars only, the ground stays plum",
+    "hook": "small + big",
+    "profile": "{handle, strike, keep, pen, stats[3], bio[3], link}",
+    "first": "number",
+    "second": "number",
+    "payoff": "small + big",
+    "bars": "{value, pen, small, big}",
+    "keyWord": "1-2 words"
+  },
+  "exampleProps": {
+    "first": 10000,
+    "second": 85000,
+    "keyWord": "Day one"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "qaNote": "The palette is blue or purple on purpose: run qa_gate.mjs with --allow-blue-purple \"template palette\"."
+}

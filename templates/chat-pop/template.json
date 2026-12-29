@@ -1,0 +1,100 @@
+{
+  "slug": "chat-pop",
+  "name": "Chat Pop",
+  "kit": true,
+  "category": "16:9 multi-scene reference template",
+  "compositionId": "TemplateChatPop",
+  "sourceFile": "src/templates/ChatPop.tsx",
+  "referenceVideo": "Klickpin 9-up wall of VSL/YouTube intros, cell 1 (white and blue chat) (35.6s, 24fps, music only)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 17
+  },
+  "previewFrame": 163,
+  "bestFor": "Relatable stories, student and creator pain points, playful explainers",
+  "visualLanguage": "Bright studio wall with one messaging blue. The story is told through chat bubbles, a folder, a map and a to-do list.",
+  "palette": {
+    "accent": "#237FF2",
+    "folder": "#B9C3FA to #6E7DF0",
+    "bar": "#0B1FC4",
+    "wall": "#E9EAEA"
+  },
+  "typography": "InterTight 500-600, sentence case in the UI, 800 caps for shouts",
+  "motionRules": [
+    "Bubbles spring from the tail corner (0.5s, bounce 0.28). Older bubbles move up, they never fade.",
+    "Containers grow before their content arrives: 0.45s to open, 0.1s later the row types.",
+    "Confetti is one burst with drag, gone in 1.6s.",
+    "Pen circle draws 0.4s after the sentence ends, on one word only.",
+    "The list scrolls so the line being typed stays at the same height."
+  ],
+  "avoid": [
+    "Copying a real app interface with its logo",
+    "Confetti twice",
+    "More than three rows"
+  ],
+  "scenes": [
+    {
+      "name": "bubbles",
+      "from": 0,
+      "to": 3,
+      "boardAt": 2.4,
+      "what": "Good-news bubble with confetti, then the panic reply pushes it up"
+    },
+    {
+      "name": "folder",
+      "from": 3,
+      "to": 5.9,
+      "boardAt": 5.4,
+      "what": "Folder opens, every new row pushes the card taller"
+    },
+    {
+      "name": "route",
+      "from": 5.9,
+      "to": 8.9,
+      "boardAt": 8.5,
+      "what": "Sentence and map route grow together, a pen circles the word that hurts"
+    },
+    {
+      "name": "chant",
+      "from": 8.9,
+      "to": 10.7,
+      "boardAt": 10.2,
+      "what": "Same word, three hits, three places around the speaker"
+    },
+    {
+      "name": "bar",
+      "from": 10.7,
+      "to": 12.9,
+      "boardAt": 12.0,
+      "what": "Solid bar wipes on, words follow it"
+    },
+    {
+      "name": "list",
+      "from": 12.9,
+      "to": 17,
+      "boardAt": 16.6,
+      "what": "List types itself, dotted rule draws, box fills"
+    }
+  ],
+  "props": {
+    "speaker": "footage slot",
+    "accent": "hex",
+    "bubbles": "two messages, \\n for a line break",
+    "folder": "{kicker, title, note, rows[3]}",
+    "route": "line, *circled word*",
+    "chant": "1 word",
+    "bar": "caps line",
+    "checklist": "3 lines"
+  },
+  "exampleProps": {
+    "bubbles": [
+      "The client said yes 🎉",
+      "WHO IS EDITING IT"
+    ],
+    "chant": "ME",
+    "bar": "NO SLEEP BEFORE LAUNCH"
+  },
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+}
