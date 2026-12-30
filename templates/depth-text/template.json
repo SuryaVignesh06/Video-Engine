@@ -104,5 +104,12 @@
       "budget"
     ]
   },
-  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "aliases": [
+    "depth",
+    "3d text",
+    "text behind me",
+    "words in the room"
+  ],
+  "music": "BGM/mountains.mp3"
 }

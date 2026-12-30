@@ -1,0 +1,131 @@
+{
+  "slug": "cursor-canvas",
+  "name": "Cursor Canvas",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateCursorCanvas",
+  "sourceFile": "src/templates/CursorCanvas.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "input": "script",
+  "category": "Script to motion graphics, wide and reel",
+  "previewFrame": 100,
+  "bestFor": "You send a script. Design tools, AI tools, agencies, websites and team products; anything made together on a screen",
+  "aliases": [
+    "cursor",
+    "cursors",
+    "canvas",
+    "cursor canvas",
+    "figma",
+    "figma style",
+    "multiplayer",
+    "higgsfield",
+    "introducing"
+  ],
+  "referenceVideo": "Design-plugin launch film played entirely by named cursors (70 s), plus the \"Introducing\" selection-box image",
+  "visualLanguage": "A quiet grey canvas. Named, coloured cursors carry in the words, type the brief, press the button, talk to each other and build the page.",
+  "music": "BGM/cat-walk.mp3",
+  "typography": "InterTight 400 and 600 on #E6E6E7, one serif word in headings",
+  "scenes": [
+    {
+      "name": "title",
+      "what": "Cursors carry the words in, one word gets picked up and nudged",
+      "use": "Open, or a big statement",
+      "draft": true
+    },
+    {
+      "name": "brief",
+      "what": "A picture is dropped, the brief types itself beside it. \" / \" starts a line",
+      "use": "The job, the problem, the situation",
+      "maxItems": 1,
+      "draft": true
+    },
+    {
+      "name": "prompt",
+      "what": "A dark tool window, the camera dives into the box, sub is typed and sent",
+      "use": "AI and search products, or asking for something",
+      "maxItems": 3
+    },
+    {
+      "name": "result",
+      "what": "What came out. text = the button that gets pressed. 2 images = before and after",
+      "use": "Right after prompt",
+      "maxItems": 1
+    },
+    {
+      "name": "board",
+      "what": "A wall of pictures swept up in one selection",
+      "use": "Range of work, moods, products",
+      "maxItems": 6,
+      "needs": [
+        "images|items"
+      ]
+    },
+    {
+      "name": "page",
+      "what": "A web page builds itself: text = giant name, sub = line, items = 3 blocks",
+      "use": "Websites, launches, the brand moment",
+      "maxItems": 3
+    },
+    {
+      "name": "tools",
+      "what": "A panel of tools, one is pressed. value = which",
+      "use": "Features",
+      "maxItems": 8,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "chat",
+      "what": "The cursors talk to each other, one line per item",
+      "use": "Teamwork, objections, humour",
+      "maxItems": 4,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "notes",
+      "what": "Sticky notes are dropped in a row",
+      "use": "Three benefits or three problems",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "number",
+      "what": "A selected figure counts up",
+      "use": "One true figure"
+    },
+    {
+      "name": "end",
+      "what": "Name typed, button pressed, the canvas lights up",
+      "use": "Always last"
+    }
+  ],
+  "arc": "title > brief > prompt > result > page > chat > tools or board > notes > end",
+  "motionRules": [
+    "Every change is done by a cursor. If nothing carries it, cut it.",
+    "Scenes run 2 to 3.5 s with a fast smear between them.",
+    "Real screenshots and product photos in images beat drawn art every time."
+  ],
+  "avoid": [
+    "Made-up people on the cursors. Use \"You\", roles, or names the user gave",
+    "More than 4 cursors",
+    "A pale accent colour: the button must glow"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say, clip",
+    "sfx": "true or false",
+    "team": "1 to 4 cursor names. Default You, Design, Copy"
+  }
+}

@@ -350,24 +350,6 @@ export const MonochromeGrowthEditorial: React.FC<MonochromeGrowthEditorialProps>
         )}
       </div>
 
-      {/* Footer identifier */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 52,
-          left: 88,
-          right: 88,
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontFamily: FONT_FAMILIES.jetbrains,
-          fontSize: 16,
-          letterSpacing: '0.18em',
-          color: isDark ? 'rgba(255,255,255,0.45)' : '#71717A',
-        }}
-      >
-        <span>TEMPLATE · MONOCHROME-GROWTH-EDITORIAL</span>
-        <span>9:16 JS</span>
-      </div>
     </AbsoluteFill>
   );
 };

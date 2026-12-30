@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useId, useMemo } from 'react';
-import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Easing, getInputProps, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE_IN_SNAP, EASE_OUT_EXPO, seededRandom } from '../design-system/physics';
 import { KIT_FONTS } from './fonts';
 
@@ -32,7 +32,7 @@ const SfxContext = createContext(true);
 export const SfxProvider = SfxContext.Provider;
 
 /** Seconds from file start to the loudest sample, so hits land ON the frame. */
-const SFX: Record<string, { file: string; peak: number; vol: number }> = {
+const SFX = {
   impact: { file: 'ground_crack.wav', peak: 0.11, vol: 0.3 },
   thump: { file: 'ground_pulse.wav', peak: 0.26, vol: 0.28 },
   slide: { file: 'sand_shift.wav', peak: 0.16, vol: 0.26 },
@@ -44,11 +44,11 @@ const SFX: Record<string, { file: string; peak: number; vol: number }> = {
   tick: { file: 'data_tick.wav', peak: 0, vol: 0.22 },
   shutter: { file: 'shutter_snap.wav', peak: 0, vol: 0.32 },
   whoosh: { file: 'whoosh_soft.wav', peak: 0.18, vol: 0.26 },
-};
+} satisfies Record<string, { file: string; peak: number; vol: number }>;
 export type SfxName = keyof typeof SFX;
 
 /** Peak-aligned hit. `at` is the frame-accurate moment the viewer should feel it. */
-export const Hit: React.FC<{ name: string; at: number; vol?: number }> = ({ name, at, vol = 1 }) => {
+export const Hit: React.FC<{ name: SfxName; at: number; vol?: number }> = ({ name, at, vol = 1 }) => {
   const on = useContext(SfxContext);
   const { fps } = useVideoConfig();
   const s = SFX[name];
@@ -198,13 +198,15 @@ export const Txt: React.FC<TypeStyle & { style?: React.CSSProperties; children: 
 export const parseAccent = (text: string) => {
   const out: { w: string; accent: boolean }[] = [];
   let accent = false;
+  let glued = false; // "*time*, focus": the comma belongs to the word before it
   text.split(/(\*)/).forEach((part) => {
     if (part === '*') accent = !accent;
-    else
-      part
-        .split(/\s+/)
-        .filter(Boolean)
-        .forEach((w) => out.push({ w, accent }));
+    else if (part) {
+      const words = part.split(/\s+/).filter(Boolean);
+      if (glued && words.length && out.length && !/^\s/.test(part)) out[out.length - 1].w += words.shift();
+      words.forEach((w) => out.push({ w, accent }));
+      glued = !/\s$/.test(part);
+    }
   });
   return out;
 };
@@ -491,3 +493,8 @@ export const at = (x: number, y: number, extra: React.CSSProperties = {}): React
   transform: 'translate(-50%,-50%)',
   ...extra,
 });
+
+/** Sign in front of every amount. Set "currency" in the input props: "₹", "€", or "" when the number is not money. */
+export const cur = (): string => { const c = (getInputProps() as { currency?: unknown }).currency; return typeof c === 'string' ? c : '$'; };
+/** The same sign on coins and notes, which are never left blank. */
+export const coin = () => cur() || '★';

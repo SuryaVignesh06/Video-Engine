@@ -35,7 +35,7 @@ no static talking-head cuts).
 
 ## Named Templates (Check First)
 
-`templates/INDEX.md` lists 18 ready templates with mockups. When the user names
+`templates/INDEX.md` lists 26 ready templates with mockups. When the user names
 one, follow "When the User Names a Template" in
 [motion-graphics SKILL.md](../motion-graphics/SKILL.md). The 12 kit templates
 (`"kit": true` in `template.json`) are 16:9 and share `src/motion-kit/`.

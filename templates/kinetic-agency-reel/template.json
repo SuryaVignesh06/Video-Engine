@@ -5,7 +5,12 @@
   "compositionId": "BeyondOneVerticalReel",
   "sourceFile": "src/compositions/BeyondOneVerticalReel.tsx",
   "referenceVideo": "Studio by ReLabel reference (prior uploaded MP4)",
-  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 60 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 60
+  },
   "previewFrame": 120,
   "palette": {
     "backgroundDark": "#09090B",
@@ -24,11 +29,38 @@
     "Bento tile flips, Figma-style selection frames, animated pill toggles & specular CTAs",
     "Designed for 124 BPM beat-locked vertical brand showreels"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React + GSAP)", "easing": "SPRING_WHIP + EASE_IN_SNAP", "aslSec": 1.4 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React + GSAP)",
+    "easing": "SPRING_WHIP + EASE_IN_SNAP",
+    "aslSec": 1.4
+  },
   "audioGuide": {
     "voiceStyle": "Confident upbeat brand VO (-14 LUFS)",
-    "sfx": ["ground_crack", "ground_pulse", "storm_wall", "shield_flicker", "sand_shift"],
+    "sfx": [
+      "ground_crack",
+      "ground_pulse",
+      "storm_wall",
+      "shield_flicker",
+      "sand_shift"
+    ],
     "bgmMood": "124 BPM upbeat modern agency groove (-22 dB ducked)"
   },
-  "bestFor": ["Branding agency reels", "Product launches", "Portfolio showcases", "High-retention 9:16 ads"]
+  "bestFor": [
+    "Branding agency reels",
+    "Product launches",
+    "Portfolio showcases",
+    "High-retention 9:16 ads"
+  ],
+  "aliases": [
+    "kinetic",
+    "agency reel",
+    "showreel"
+  ],
+  "music": "BGM/cat-walk.mp3",
+  "fixedText": [
+    "Make your brand impossible to overlook.",
+    "ALL UNDER ONE ROOF",
+    "HOW WE WORK",
+    "NO BORING TEMPLATES"
+  ]
 }

@@ -1,0 +1,109 @@
+{
+  "slug": "pixel-story",
+  "name": "Pixel Story",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplatePixelStory",
+  "sourceFile": "src/templates/PixelStory.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "category": "Scene-list film, wide and reel",
+  "previewFrame": 560,
+  "bestFor": "Origin stories, team stories, milestones, anniversaries; anything with people and feeling",
+  "aliases": [
+    "pixel",
+    "pixel art",
+    "pixel story",
+    "8 bit",
+    "8-bit",
+    "retro game",
+    "founder pixel",
+    "rocket story",
+    "origin story",
+    "fourth rocket"
+  ],
+  "referenceVideo": "Our own film \"The Fourth Rocket\" (70.6s, 1920x1080)",
+  "visualLanguage": "Pixel-art people build, fail, sit in the rain, run and launch a rocket, under crisp modern type.",
+  "music": "BGM/mixkit-598.mp3",
+  "musicFrom": 150,
+  "typography": "InterTight 700, accent words in Instrument Serif italic, gold over pictures and brand gradient on paper",
+  "scenes": [
+    {
+      "name": "crew",
+      "what": "The crew walks in and waves, on white",
+      "use": "Who it is about",
+      "draft": true
+    },
+    {
+      "name": "work",
+      "what": "Desks over a city at dusk or night",
+      "use": "The effort",
+      "draft": true
+    },
+    {
+      "name": "build",
+      "what": "The crew builds a rocket until it is done",
+      "use": "Making the thing",
+      "draft": true
+    },
+    {
+      "name": "crash",
+      "what": "The rocket goes up, turns and explodes",
+      "use": "A real setback"
+    },
+    {
+      "name": "rain",
+      "what": "The crew sits in the rain, one stands up",
+      "use": "Doubt, then a decision"
+    },
+    {
+      "name": "run",
+      "what": "The crew runs through the hills; items are flags",
+      "use": "Trying again, progress",
+      "maxItems": 5,
+      "draft": true
+    },
+    {
+      "name": "launch",
+      "what": "Lift-off, the camera climbs with the rocket, confetti",
+      "use": "The win",
+      "draft": true
+    },
+    {
+      "name": "number",
+      "what": "A big solid digit over a cheering crew",
+      "use": "Years, people, customers: one true figure"
+    },
+    {
+      "name": "end",
+      "what": "Logo, name, tagline, web address, cheering crew",
+      "use": "Always last"
+    }
+  ],
+  "arc": "crew > work > build > crash > rain > run > launch > number > end",
+  "motionRules": [
+    "Set crew (1 to 5) to the real number of people.",
+    "mood changes the sky: day, dusk, night, dawn, storm.",
+    "Failure needs a true story behind it. With no setback, go crew > work > build > launch > end.",
+    "Let rain be slow (3 s or more) and the launch come straight after hope."
+  ],
+  "avoid": [
+    "Invented failures, dates or team sizes",
+    "Telling a feature list with it: use glass-launch",
+    "More than 7 words over a picture"
+  ],
+  "extra": "crew: 1 to 5 people",
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say",
+    "crew": "1 to 5",
+    "sfx": "true or false"
+  },
+  "input": "script"
+}

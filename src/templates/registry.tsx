@@ -12,6 +12,16 @@ import { PurpleClimb, PurpleClimbSchema, purpleClimbDefaults, PURPLE_CLIMB_SECON
 import { VersusGauge, VersusGaugeSchema, versusGaugeDefaults, VERSUS_GAUGE_SECONDS } from './VersusGauge';
 import { BigNumber, BigNumberSchema, bigNumberDefaults, BIG_NUMBER_SECONDS } from './BigNumber';
 import { OfferBlue, OfferBlueSchema, offerBlueDefaults, OFFER_BLUE_SECONDS } from './OfferBlue';
+import { GlassLaunch, GlassLaunchSchema, glassLaunchDefaults } from './GlassLaunch';
+import { CutoutPop, CutoutPopSchema, cutoutPopDefaults } from './CutoutPop';
+import { PixelStory, PixelStorySchema, pixelStoryDefaults } from './PixelStory';
+import { SpeakerLaunch, SpeakerLaunchSchema, speakerLaunchDefaults } from './SpeakerLaunch';
+import { CursorCanvas, CursorCanvasSchema, cursorCanvasDefaults } from './CursorCanvas';
+import { Boardroom, BoardroomSchema, boardroomDefaults } from './Boardroom';
+import { DarkKeynote, DarkKeynoteSchema, darkKeynoteDefaults } from './DarkKeynote';
+import { BlueprintFlow, BlueprintFlowSchema, blueprintFlowDefaults } from './BlueprintFlow';
+import { mixable } from './mix';
+import { filmFrames } from '../motion-kit/film';
 import { OrbitSystem, OrbitSystemSchema, orbitSystemDefaults, ORBIT_SYSTEM_SECONDS } from './OrbitSystem';
 
 const FPS = 30;
@@ -30,9 +40,37 @@ export const KIT_TEMPLATES = [
   { id: 'TemplateOrbitSystem', c: OrbitSystem, s: OrbitSystemSchema, d: orbitSystemDefaults, sec: ORBIT_SYSTEM_SECONDS },
 ];
 
+/** Scene-list films: length follows the scenes, and each has a wide and a reel (9:16) version. */
+export const FILM_TEMPLATES = [
+  { id: 'TemplateSpeakerLaunch', c: SpeakerLaunch, s: SpeakerLaunchSchema, d: speakerLaunchDefaults },
+  { id: 'TemplateCursorCanvas', c: CursorCanvas, s: CursorCanvasSchema, d: cursorCanvasDefaults },
+  { id: 'TemplateBoardroom', c: Boardroom, s: BoardroomSchema, d: boardroomDefaults },
+  { id: 'TemplateDarkKeynote', c: DarkKeynote, s: DarkKeynoteSchema, d: darkKeynoteDefaults },
+  { id: 'TemplateBlueprintFlow', c: BlueprintFlow, s: BlueprintFlowSchema, d: blueprintFlowDefaults },
+  { id: 'TemplateGlassLaunch', c: GlassLaunch, s: GlassLaunchSchema, d: glassLaunchDefaults },
+  { id: 'TemplateCutoutPop', c: CutoutPop, s: CutoutPopSchema, d: cutoutPopDefaults },
+  { id: 'TemplatePixelStory', c: PixelStory, s: PixelStorySchema, d: pixelStoryDefaults },
+];
+
 /** 16:9, 1920x1080 @ 30fps. Render with `--scale=2` for 4K. */
 export const KitTemplateCompositions: React.FC = () => (
   <>
+    {FILM_TEMPLATES.flatMap((k) =>
+      [false, true].map((reel) => (
+        <Composition
+          key={k.id + reel}
+          id={k.id + (reel ? 'Reel' : '')}
+          component={mixable(k.c as unknown as React.FC<Record<string, unknown>>)}
+          schema={k.s as unknown as AnyZodObject}
+          defaultProps={k.d as unknown as Record<string, unknown>}
+          calculateMetadata={({ props }) => { const q = props as unknown as { scenes: Array<{ sec: number }>; frame?: number[] }; return { durationInFrames: filmFrames(q.scenes), ...(q.frame?.length === 2 ? { width: q.frame[0], height: q.frame[1] } : {}) }; }}
+          durationInFrames={filmFrames(k.d.scenes)}
+          fps={FPS}
+          width={reel ? 1080 : 1920}
+          height={reel ? 1920 : 1080}
+        />
+      )),
+    )}
     {KIT_TEMPLATES.map((k) => (
       <Composition
         key={k.id}

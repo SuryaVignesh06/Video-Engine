@@ -88,5 +88,13 @@
     "keyWord": "Day one"
   },
   "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
-  "qaNote": "The palette is blue or purple on purpose: run qa_gate.mjs with --allow-blue-purple \"template palette\"."
+  "qaNote": "The palette is blue or purple on purpose: run qa_gate.mjs with --allow-blue-purple \"template palette\".",
+  "aliases": [
+    "climb",
+    "growth line",
+    "purple growth"
+  ],
+  "music": "BGM/mountains.mp3",
+  "allowPurple": "the template is blue or violet on purpose",
+  "money": true
 }

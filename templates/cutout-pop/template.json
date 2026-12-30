@@ -1,0 +1,109 @@
+{
+  "slug": "cutout-pop",
+  "name": "Cutout Pop",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateCutoutPop",
+  "sourceFile": "src/templates/CutoutPop.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "category": "Scene-list film, wide and reel",
+  "previewFrame": 100,
+  "bestFor": "Studios, food, fashion, events and shops; bold promos that must stop the scroll",
+  "aliases": [
+    "cutout",
+    "cut out",
+    "cutout pop",
+    "cut outs",
+    "through the o",
+    "paper pop",
+    "bold promo",
+    "sticker",
+    "beyond one style",
+    "pop collage"
+  ],
+  "referenceVideo": "Our own film \"Through the O\" (65.6s, 1920x1080)",
+  "visualLanguage": "Loud flat colour, sun rays, paper cut-outs that wobble like handled paper, giant words, and a camera that flies through the hole of an O.",
+  "music": "BGM/cat-walk.mp3",
+  "typography": "DM Sans 800 at -0.05em, as big as the frame allows",
+  "scenes": [
+    {
+      "name": "word",
+      "what": "Giant words with one cut-out in front",
+      "use": "The hook. 2 to 4 words",
+      "maxItems": 1,
+      "draft": true
+    },
+    {
+      "name": "burst",
+      "what": "Words slam in, stickers fly out, sun rays turn",
+      "use": "The high point",
+      "draft": true
+    },
+    {
+      "name": "dark",
+      "what": "Quiet grey shot, a cloud covers the product",
+      "use": "The problem",
+      "maxItems": 1
+    },
+    {
+      "name": "tape",
+      "what": "A window crossed out by caution tape that repeats items[0]",
+      "use": "What is blocked, late or missing",
+      "maxItems": 1
+    },
+    {
+      "name": "panels",
+      "what": "Coloured panels, one per item",
+      "use": "The 2 to 4 things on offer",
+      "maxItems": 4
+    },
+    {
+      "name": "grid",
+      "what": "A tilted wall of tiles under a black band of words",
+      "use": "Range, reach, volume"
+    },
+    {
+      "name": "circles",
+      "what": "Three circles meet, one label each",
+      "use": "Three things becoming one",
+      "maxItems": 3
+    },
+    {
+      "name": "search",
+      "what": "Giant words over a search bar that types sub",
+      "use": "Being found"
+    },
+    {
+      "name": "end",
+      "what": "Name badge, item pills, call to action, tagline, web address",
+      "use": "Always last",
+      "maxItems": 3
+    }
+  ],
+  "arc": "word > burst > dark or tape > panels > grid > circles or search > end",
+  "motionRules": [
+    "2 to 4 words per scene; size is the design.",
+    "Change ground colour every scene: set mood to yellow, orange, green, blue, pink, red, cream or a #hex.",
+    "Give real product photos with the background removed (PNG) in images; square works best.",
+    "At least one quiet scene (dark or tape) so the loud ones feel loud."
+  ],
+  "avoid": [
+    "Full sentences",
+    "Two scenes in a row on the same colour",
+    "More than one dark scene in a row for a cheerful brand"
+  ],
+  "stickers": "items[0] on word and dark can name a sticker: milk_plain, milk_grey, lemon, poppy, car, hibiscus, balls, wheel, statue, cards, lily, horse, cloud, eye",
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say",
+    "sfx": "true or false"
+  },
+  "input": "script"
+}

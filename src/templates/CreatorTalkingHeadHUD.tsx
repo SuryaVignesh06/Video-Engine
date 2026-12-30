@@ -339,21 +339,6 @@ export const CreatorTalkingHeadHUD: React.FC<CreatorTalkingHeadHUDProps> = ({
         </div>
       </div>
 
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 50,
-          left: 0,
-          right: 0,
-          textAlign: 'center',
-          fontFamily: FONT_FAMILIES.jetbrains,
-          fontSize: 16,
-          letterSpacing: '0.18em',
-          color: 'rgba(255,255,255,0.5)',
-        }}
-      >
-        TEMPLATE · CREATOR-TALKING-HEAD-HUD · 9:16 JS/TS
-      </div>
     </AbsoluteFill>
   );
 };

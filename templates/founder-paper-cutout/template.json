@@ -5,7 +5,12 @@
   "compositionId": "TemplateFounderPaperCutout",
   "sourceFile": "src/templates/FounderPaperCutout.tsx",
   "referenceVideo": "From_Klickpin.com-_..._(1).mp4 (80.11s, 720x1280, 30fps)",
-  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30
+  },
   "previewFrame": 18,
   "palette": {
     "background": "#FBFBFB",
@@ -29,11 +34,36 @@
     "Dashed curved SVG connector arrows guiding narrative steps",
     "Editorial sans + italic serif contrast ('is TechEdge', 'is Market Edge')"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_UI + EASE_OUT_EXPO", "aslSec": 2.6 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React)",
+    "easing": "SPRING_UI + EASE_OUT_EXPO",
+    "aslSec": 2.6
+  },
   "audioGuide": {
     "voiceStyle": "Crisp documentary storyteller VO (-14 LUFS)",
-    "sfx": ["ground_pulse (badge pop)", "sand_shift (paper card slide)", "shield_flicker (step click)"],
+    "sfx": [
+      "ground_pulse (badge pop)",
+      "sand_shift (paper card slide)",
+      "shield_flicker (step click)"
+    ],
     "bgmMood": "Minimal investigative plucks / subtle pulsing documentary bed (-24 dB ducked)"
   },
-  "bestFor": ["Founder breakdowns", "Startup essays", "3-step educational frameworks", "Business storytelling"]
+  "bestFor": [
+    "Founder breakdowns",
+    "Startup essays",
+    "3-step educational frameworks",
+    "Business storytelling"
+  ],
+  "aliases": [
+    "paper cutout",
+    "founder essay",
+    "paper collage"
+  ],
+  "music": "BGM/discover.mp3",
+  "fixedText": [
+    "FOUNDER ESSAY · 01",
+    "Most people think",
+    "You see possibilities",
+    "Which Edge do I have?"
+  ]
 }

@@ -5,7 +5,12 @@
   "compositionId": "TemplateCreatorTalkingHeadHUD",
   "sourceFile": "src/templates/CreatorTalkingHeadHUD.tsx",
   "referenceVideo": "From_Klickpin.com-_..._(5).mp4 (66.43s, 720x1280, 30fps — @artzenmedia style)",
-  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30
+  },
   "previewFrame": 18,
   "palette": {
     "backgroundDark": "#0E1014",
@@ -29,11 +34,38 @@
     "50/50 split-screen screen-recording option + cobalt blueprint grid phone cutaway",
     "Centered minimalist white single-word chest captions + glowing cyan-to-violet comment CTA"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_WHIP + SPRING_UI + handheldMicroSway", "aslSec": 2.4 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React)",
+    "easing": "SPRING_WHIP + SPRING_UI + handheldMicroSway",
+    "aslSec": 2.4
+  },
   "audioGuide": {
     "voiceStyle": "Energetic creator talking-head voice (-14 LUFS)",
-    "sfx": ["worm_rise (hook build)", "ground_pulse (thumbnail arc pop)", "shield_flicker (word/UI snap)", "sand_shift (split wipe)", "storm_wall (CTA drop)"],
+    "sfx": [
+      "worm_rise (hook build)",
+      "ground_pulse (thumbnail arc pop)",
+      "shield_flicker (word/UI snap)",
+      "sand_shift (split wipe)",
+      "storm_wall (CTA drop)"
+    ],
     "bgmMood": "Upbeat airy electronic pop / creator beat (-24 dB ducked)"
   },
-  "bestFor": ["Instagram Reels & YouTube Shorts", "Editing/design tutorials", "Comment-automation growth videos", "Talking-head creator education"]
+  "bestFor": [
+    "Instagram Reels & YouTube Shorts",
+    "Editing/design tutorials",
+    "Comment-automation growth videos",
+    "Talking-head creator education"
+  ],
+  "aliases": [
+    "creator hud",
+    "talking head reel",
+    "comment cta",
+    "creator reel"
+  ],
+  "music": "BGM/cat-walk.mp3",
+  "fixedText": [
+    "THE REASON IS HIDDEN IN",
+    "PLAIN SIGHT",
+    "HOOK 01"
+  ]
 }

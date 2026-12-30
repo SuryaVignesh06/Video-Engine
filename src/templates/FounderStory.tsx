@@ -1,7 +1,8 @@
 import React from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { z } from 'zod';
-import { at, Counter, DarkField, Flash, Hit, KIT_FONTS, mix, move, parseAccent, Redacted, Scene, SfxProvider, Smear, StudioWall, TileFlash, Txt, useT, Vignette, Words } from '../motion-kit';
+import { cur, at, Counter, DarkField, Flash, Hit, KIT_FONTS, mix, move, parseAccent, Redacted, Scene, SfxProvider, Smear, StudioWall, TileFlash, Txt, useT, Vignette, Words } from '../motion-kit';
+import { Photo } from '../motion-kit/standin';
 import { EASE_IN_SNAP, seededRandom } from '../design-system/physics';
 
 /** founder-story: documentary narration where every spoken word gets its own frame. */
@@ -57,12 +58,11 @@ export const founderStoryDefaults: FounderStoryProps = {
 };
 
 const N = KIT_FONTS.narrator;
-const src = (s: string) => (/^https?:/.test(s) ? s : staticFile(s));
 
 /** Photo that fades the engine's warp in: a slight bow, like a print lifting off a table. */
 export const Print: React.FC<{ photo: string; w: number; h: number; frame?: number; rot?: number; style?: React.CSSProperties; mono?: boolean; foot?: number }> = ({ photo, w, h, frame = 0, rot = 0, style, mono, foot = 0 }) => (
   <div style={{ width: w + frame * 2, height: h + frame * 2 + foot, padding: frame, background: frame ? '#F7F7F5' : undefined, transform: `rotate(${rot}deg)`, boxShadow: frame ? '0 30px 70px rgba(0,0,0,0.45)' : '0 18px 40px rgba(0,0,0,0.16)', ...style }}>
-    <Img src={src(photo)} style={{ width: w, height: h, objectFit: 'cover', objectPosition: '50% 25%', display: 'block', filter: mono ? 'grayscale(1) contrast(1.08)' : 'saturate(0.9) contrast(1.04)' }} />
+    <Photo src={photo} style={{ width: w, height: h, objectFit: 'cover', objectPosition: '50% 25%', display: 'block', filter: mono ? 'grayscale(1) contrast(1.08)' : 'saturate(0.9) contrast(1.04)' }} />
   </div>
 );
 
@@ -74,7 +74,7 @@ export const StoryOpen: React.FC<{ p: FounderStoryProps }> = ({ p }) => {
   const i = Math.min(words.length - 1, Math.floor(t / step));
   return (
     <AbsoluteFill style={{ background: '#111' }}>
-      <Img src={src(p.photos[0])} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', filter: 'blur(7px) brightness(0.6) saturate(0.7)', transform: `scale(${1.2 - t * 0.05})` }} />
+      <Photo src={p.photos[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', filter: 'blur(7px) brightness(0.6) saturate(0.7)', transform: `scale(${1.2 - t * 0.05})` }} />
       <TileFlash at={0} dur={0.95} seed={9} />
       <Txt font={N} weight={500} size={104} style={at(960, 540)}>{words[i]}</Txt>
       {words.map((_, k) => <Hit key={k} name="tick" at={k * step} />)}
@@ -90,7 +90,7 @@ export const StoryPolaroid: React.FC<{ photo: string; left: string; right: strin
   return (
     <AbsoluteFill style={{ background: '#0a0a0a' }}>
       <Hit name="shutter" at={0} />
-      <Img src={src(photo)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', filter: 'grayscale(1) blur(22px) brightness(0.36)', transform: `scale(${1.35 + t * 0.03})` }} />
+      <Photo src={photo} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', filter: 'grayscale(1) blur(22px) brightness(0.36)', transform: `scale(${1.35 + t * 0.03})` }} />
       <div style={at(960, 540, { transform: `translate(-50%,-50%) scale(${s})`, filter: `brightness(${1 + hot * 2.6}) drop-shadow(0 0 ${hot * 90}px rgba(255,255,255,${hot}))` })}>
         <Print photo={photo} w={600} h={410} frame={32} foot={46} rot={rot} />
       </div>
@@ -247,10 +247,10 @@ export const StoryMoney: React.FC<{ p: FounderStoryProps }> = ({ p }) => {
   return (
     <AbsoluteFill style={{ background: '#050706' }}>
       <Hit name="rise" at={0.05} />
-      <Img src={src(p.photos[5 % p.photos.length])} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(0.85) sepia(0.3) hue-rotate(80deg) brightness(0.26) blur(10px)', transform: `scale(${1.25 + t * 0.06}) translateY(${t * -18}px)` }} />
+      <Photo src={p.photos[5 % p.photos.length]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(0.85) sepia(0.3) hue-rotate(80deg) brightness(0.26) blur(10px)', transform: `scale(${1.25 + t * 0.06}) translateY(${t * -18}px)` }} />
       <Vignette strength={0.95} />
       <div style={at(960, 540, { filter: `blur(${hot * 16}px) brightness(${1 + hot * 2})`, transform: `translate(-50%,-50%) scale(${mix(1.16, 1, move(t, 0, 0.6)) - t * 0.015})` })}>
-        <Counter font={N} weight={400} size={190} tracking="-0.05em" color="#E9E9E4" prefix="$" from={p.money * 0.72} to={p.money} at={0.1} dur={0.9} glow={`0 0 ${30 + hot * 90}px rgba(255,255,255,${0.25 + hot * 0.7})`} />
+        <Counter font={N} weight={400} size={190} tracking="-0.05em" color="#E9E9E4" prefix={cur()} from={p.money * 0.72} to={p.money} at={0.1} dur={0.9} glow={`0 0 ${30 + hot * 90}px rgba(255,255,255,${0.25 + hot * 0.7})`} />
       </div>
     </AbsoluteFill>
   );

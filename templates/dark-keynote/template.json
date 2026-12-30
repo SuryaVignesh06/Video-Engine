@@ -1,0 +1,115 @@
+{
+  "slug": "dark-keynote",
+  "name": "Dark Keynote",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateDarkKeynote",
+  "sourceFile": "src/templates/DarkKeynote.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "input": "script",
+  "category": "Professional 16:9, script to motion graphics",
+  "previewFrame": 130,
+  "bestFor": "Premium products, gadgets, cars, watches, perfume, apps and brand reveals that should feel expensive; made for 16:9",
+  "aliases": [
+    "keynote",
+    "dark keynote",
+    "premium",
+    "product reveal",
+    "luxury",
+    "dark premium",
+    "apple keynote",
+    "stage"
+  ],
+  "referenceVideo": "Original design: product keynote stage",
+  "visualLanguage": "A black stage. Light sweeps across metal type, rims the panels and pools under one object. Slow, close, confident.",
+  "music": "BGM/mountains.mp3",
+  "typography": "InterTight 600 in silver, one word glowing in the accent",
+  "scenes": [
+    {
+      "name": "title",
+      "what": "Silver words over a line of light",
+      "use": "Open, or a claim",
+      "draft": true
+    },
+    {
+      "name": "product",
+      "what": "The object turns on the stage in front of its own name",
+      "use": "The reveal. Use a cut-out PNG in images",
+      "draft": true
+    },
+    {
+      "name": "feature",
+      "what": "Object on one side, words on the other. sub = small line",
+      "use": "One feature at a time",
+      "draft": true
+    },
+    {
+      "name": "bento",
+      "what": "Lit panels of different sizes. \"Name|one line\"",
+      "use": "Everything inside",
+      "maxItems": 6,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "number",
+      "what": "A dial fills as value counts",
+      "use": "One true spec"
+    },
+    {
+      "name": "steps",
+      "what": "A line of light switches on each step",
+      "use": "How it works",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "lineup",
+      "what": "Versions side by side, one lights up. value = which, \"Name|for whom\"",
+      "use": "Sizes, plans, models",
+      "maxItems": 4,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "quote",
+      "what": "Exact words somebody said, sub = who",
+      "use": "Only with a real quote",
+      "needs": [
+        "sub"
+      ]
+    },
+    {
+      "name": "end",
+      "what": "Name in silver, glowing button",
+      "use": "Always last"
+    }
+  ],
+  "arc": "title > product > feature > feature > bento > number > lineup > end",
+  "motionRules": [
+    "Fewer, slower scenes: 2.8 to 4 s each.",
+    "Use real product cut-outs (PNG, no background). The drawn slab is a stand-in.",
+    "One glowing word per scene."
+  ],
+  "avoid": [
+    "Playful or cheap offers",
+    "Dark accent colours: they vanish on black",
+    "Long sentences"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say, clip",
+    "sfx": "true or false"
+  }
+}

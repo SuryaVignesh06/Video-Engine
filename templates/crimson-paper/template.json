@@ -95,5 +95,12 @@
       "Better"
     ]
   },
-  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "aliases": [
+    "crimson",
+    "red paper",
+    "handwriting",
+    "ivory red"
+  ],
+  "music": "BGM/discover.mp3"
 }

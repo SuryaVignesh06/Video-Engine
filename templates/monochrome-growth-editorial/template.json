@@ -5,7 +5,12 @@
   "compositionId": "TemplateMonochromeGrowth",
   "sourceFile": "src/templates/MonochromeGrowthEditorial.tsx",
   "referenceVideo": "From_Klickpin.com-_..._(2).mp4 (35.63s, 640x1136, 30fps — Solution Wagon)",
-  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30
+  },
   "previewFrame": 18,
   "palette": {
     "backgroundLight": "#F6F4F0 -> #CFCBC3 (radial)",
@@ -27,11 +32,37 @@
     "Numbered crisp translucent pillar strips (Demand Clarity, Conversion Systems)",
     "Inverted jet-black end-card logo reveal with concentric whisper ripple rings"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_EDITORIAL + EASE_OUT_EXPO", "aslSec": 2.2 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React)",
+    "easing": "SPRING_EDITORIAL + EASE_OUT_EXPO",
+    "aslSec": 2.2
+  },
   "audioGuide": {
     "voiceStyle": "Deep authoritative baritone VO (-14 LUFS)",
-    "sfx": ["ground_crack (headline/end-card slam)", "rotor_pulse (tension rumble bed, HPF 32Hz)", "storm_wall (scene wipe)", "shield_flicker (tick)"],
+    "sfx": [
+      "ground_crack (headline/end-card slam)",
+      "rotor_pulse (tension rumble bed, HPF 32Hz)",
+      "storm_wall (scene wipe)",
+      "shield_flicker (tick)"
+    ],
     "bgmMood": "Dark minimal cinematic percussion / low cello pulse (-24 dB ducked)"
   },
-  "bestFor": ["Agency positioning manifestos", "B2B growth reels", "High-authority brand intros", "Contrarian takes"]
+  "bestFor": [
+    "Agency positioning manifestos",
+    "B2B growth reels",
+    "High-authority brand intros",
+    "Contrarian takes"
+  ],
+  "aliases": [
+    "monochrome",
+    "chess",
+    "black and white editorial"
+  ],
+  "music": "BGM/discover.mp3",
+  "fixedText": [
+    "Systems-First Growth Agency",
+    "BEYOND ONE",
+    "Most Growth Problems",
+    "Customer Ownership"
+  ]
 }

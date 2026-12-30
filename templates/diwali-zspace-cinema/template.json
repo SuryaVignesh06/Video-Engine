@@ -5,7 +5,12 @@
   "compositionId": "DiwaliMovieStory",
   "sourceFile": "src/compositions/DiwaliMovieStory.tsx",
   "referenceVideo": "20261108_150556.mp4 production edit (16:9, 30fps, HDR10->BT.709)",
-  "format": { "width": 1920, "height": 1080, "aspect": "16:9", "fps": 30 },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "fps": 30
+  },
   "previewFrame": 96,
   "palette": {
     "background": "#090A10",
@@ -28,11 +33,41 @@
     "Bilingual lower-center cinema captions (Tenglish active gold word + italic English meaning)",
     "Unified temporal 35mm film grain + floating golden bokeh embers"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "cinematicGlide + SPRING_UI + handheldMicroSway", "aslSec": 3.5 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React)",
+    "easing": "cinematicGlide + SPRING_UI + handheldMicroSway",
+    "aslSec": 3.5
+  },
   "audioGuide": {
     "voiceStyle": "Warm storytelling monologue (-14 LUFS + -47 dB room tone)",
-    "sfx": ["ground_crack", "ground_pulse", "worm_rise", "storm_wall", "sand_shift", "shield_flicker", "rotor_pulse"],
+    "sfx": [
+      "ground_crack",
+      "ground_pulse",
+      "worm_rise",
+      "storm_wall",
+      "sand_shift",
+      "shield_flicker",
+      "rotor_pulse"
+    ],
     "bgmMood": "Warm nostalgic ambient pad & felt piano shimmer (-16.5 dB base, sidechain ducked)"
   },
-  "bestFor": ["Personal YouTube stories", "Documentary talking-head videos", "Emotional brand films", "Bilingual cinema edits"]
+  "bestFor": [
+    "Personal YouTube stories",
+    "Documentary talking-head videos",
+    "Emotional brand films",
+    "Bilingual cinema edits"
+  ],
+  "aliases": [
+    "diwali",
+    "cinema",
+    "z space",
+    "cinematic talking head"
+  ],
+  "music": "BGM/discover.mp3",
+  "fixedText": [
+    "FAMILY MOVIE GAP",
+    "FRIENDS NIGHT OUT",
+    "→ 8 YRS",
+    "Share your memorable family movie day"
+  ]
 }

@@ -5,7 +5,12 @@
   "compositionId": "TemplateAppleEcosystemUI",
   "sourceFile": "src/templates/AppleEcosystemUI.tsx",
   "referenceVideo": "From_Klickpin.com-_..._(3).mp4 & (4).mp4 [duplicate SHA256] (32.41s, 720x1280, 30fps)",
-  "format": { "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30
+  },
   "previewFrame": 18,
   "palette": {
     "background": "#F8FAFC",
@@ -28,11 +33,39 @@
     "3D tilted dual floating glass device cards with crisp pointer cursor",
     "Split minimal editorial statement ('Almost . Addictive.') + optional keynote B-roll cut"
   ],
-  "motion": { "engine": "JavaScript/TypeScript (Remotion + React)", "easing": "SPRING_UI + EASE_OUT_EXPO", "aslSec": 1.9 },
+  "motion": {
+    "engine": "JavaScript/TypeScript (Remotion + React)",
+    "easing": "SPRING_UI + EASE_OUT_EXPO",
+    "aslSec": 1.9
+  },
   "audioGuide": {
     "voiceStyle": "Clean confident tech narrator VO (-14 LUFS)",
-    "sfx": ["shield_flicker (cursor clicks & ticks)", "sand_shift (card slide)", "ground_pulse (metric pop)", "storm_wall (3D transition)"],
+    "sfx": [
+      "shield_flicker (cursor clicks & ticks)",
+      "sand_shift (card slide)",
+      "ground_pulse (metric pop)",
+      "storm_wall (3D transition)"
+    ],
     "bgmMood": "Chill glossy melodic synth / modern tech pulse (-23 dB ducked)"
   },
-  "bestFor": ["SaaS & tech product demos", "App feature launches", "Ecosystem/workflow breakdowns", "Website showreels"]
+  "bestFor": [
+    "SaaS & tech product demos",
+    "App feature launches",
+    "Ecosystem/workflow breakdowns",
+    "Website showreels"
+  ],
+  "aliases": [
+    "apple",
+    "apple ui",
+    "ecosystem",
+    "bento"
+  ],
+  "music": "BGM/discover.mp3",
+  "allowPurple": "the template is blue or violet on purpose",
+  "fixedText": [
+    "Everything works.",
+    "SYNC ENGINE",
+    "What is ecosystem?",
+    "ProRes · Active Cooling"
+  ]
 }

@@ -96,5 +96,12 @@
     "chant": "ME",
     "bar": "NO SLEEP BEFORE LAUNCH"
   },
-  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "aliases": [
+    "chat",
+    "chat bubbles",
+    "message bubbles"
+  ],
+  "music": "BGM/cat-walk.mp3",
+  "allowPurple": "the template is blue or violet on purpose"
 }

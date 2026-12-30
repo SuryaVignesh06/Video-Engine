@@ -1,0 +1,8 @@
+# For clips of a person (cut-out, word timing) and own voice recordings. Python 3.11 or 3.12.
+numpy>=1.26,<2.3
+scipy>=1.13
+onnxruntime>=1.19
+faster-whisper>=1.1
+soundfile>=0.12
+opencv-python-headless>=4.10
+pillow>=10.4

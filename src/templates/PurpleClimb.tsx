@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { BadgeCheck, Link2, UserRound } from 'lucide-react';
 import { z } from 'zod';
-import { at, Counter, DarkField, DEFAULT_SPEAKER, GRADES, Hit, KIT_FONTS, mix, move, Pen, PenCircle, Scene, SfxProvider, Speaker, SpeakerSchema, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
+import { coin, cur, at, Counter, DarkField, DEFAULT_SPEAKER, GRADES, Hit, KIT_FONTS, mix, move, Pen, PenCircle, Scene, SfxProvider, Speaker, SpeakerSchema, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
 import { seededRandom } from '../design-system/physics';
 
 /** purple-climb: the camera rides the growth line instead of watching it. */
@@ -76,7 +76,7 @@ export const ClimbProfile: React.FC<{ p: PurpleClimbProps }> = ({ p }) => {
 const PATH_A = (u: number): [number, number] => [u * 1500, -(Math.pow(u, 1.25) * 620 + Math.sin(u * Math.PI * 2.1) * 74)];
 const PATH_B = (u: number): [number, number] => [u * 1900, -(Math.pow(u, 1.05) * 640 + Math.sin(u * Math.PI * 3.1 + 0.4) * 60 - 22)];
 const trace = (f: (u: number) => [number, number], to: number) => { const n = 80; let d = ''; for (let i = 0; i <= n; i++) { const [x, y] = f((i / n) * to); d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; } return d; };
-const Coin: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${s})`, width: 74, height: 74, borderRadius: '50%', border: '5px solid #E8CFEF', background: '#2A0833', display: 'grid', placeItems: 'center', boxShadow: '0 0 30px rgba(200,120,220,0.55)' }}><Txt size={42} weight={700}>$</Txt></div>;
+const Coin: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${s})`, width: 74, height: 74, borderRadius: '50%', border: '5px solid #E8CFEF', background: '#2A0833', display: 'grid', placeItems: 'center', boxShadow: '0 0 30px rgba(200,120,220,0.55)' }}><Txt size={42} weight={700}>{coin()}</Txt></div>;
 
 /** Camera locks to the tip of line A, pulls back to reveal the axes, then follows line B past it. */
 export const ClimbPath: React.FC<{ p: PurpleClimbProps }> = ({ p }) => {
@@ -95,7 +95,7 @@ export const ClimbPath: React.FC<{ p: PurpleClimbProps }> = ({ p }) => {
   const cy = mix(fy, -330, wide);
   const X = (x: number) => (x - cx) * z + mix(1000, 960, wide) - 220 * onB * (1 - wide);
   const Y = (y: number) => (y - cy) * z + mix(480, 560, wide);
-  const tip = (x: number, y: number, v: number, s: number, o = 1) => <div style={{ position: 'absolute', left: X(x), top: Y(y) - 92 * s, transform: `translate(-50%,-50%) scale(${s})`, opacity: o, fontVariantNumeric: 'tabular-nums' }}><Txt size={92} weight={700} style={{ textShadow: '0 0 30px rgba(210,130,230,0.6)' }}>${Math.round(v).toLocaleString('en-US')}</Txt></div>;
+  const tip = (x: number, y: number, v: number, s: number, o = 1) => <div style={{ position: 'absolute', left: X(x), top: Y(y) - 92 * s, transform: `translate(-50%,-50%) scale(${s})`, opacity: o, fontVariantNumeric: 'tabular-nums' }}><Txt size={92} weight={700} style={{ textShadow: '0 0 30px rgba(210,130,230,0.6)' }}>{cur()}{Math.round(v).toLocaleString('en-US')}</Txt></div>;
   const s = mix(1, 0.62, wide);
   return (
     <Night>
@@ -122,7 +122,7 @@ export const ClimbBars: React.FC<{ p: PurpleClimbProps }> = ({ p }) => {
       <div style={{ position: 'absolute', inset: 0, transform: `translateX(${-150 * pan}px)` }}>
         {hs.map((h, i) => { const g = move(t, 0.08 + i * 0.14, 0.6); return <div key={i} style={{ position: 'absolute', left: 40 + i * 152, bottom: 0, width: 126, height: h * g * mix(1, 1.08, pan), borderRadius: '20px 20px 0 0', background: `linear-gradient(180deg, ${p.accent}, #E9CFEA 85%)`, boxShadow: '0 -10px 50px rgba(192,75,208,0.28)' }} />; })}
       </div>
-      <div style={at(960, 290, { display: 'flex', alignItems: 'baseline', gap: 16, opacity: 1 - pan, transform: `translate(-50%,-50%) translateY(${-160 * pan}px) scale(${mix(1.08, 1, move(t, 0, 1.9))})` })}><Counter prefix="$" from={p.bars.value * 0.16} to={p.bars.value} at={0} dur={1.8} size={230} glow="0 0 44px rgba(220,140,240,0.35)" /><TypeOn text={p.bars.pen} at={1.75} cps={22} style={{ fontFamily: KIT_FONTS.hand, fontSize: 110, letterSpacing: 0, fontWeight: 400 }} /></div>
+      <div style={at(960, 290, { display: 'flex', alignItems: 'baseline', gap: 16, opacity: 1 - pan, transform: `translate(-50%,-50%) translateY(${-160 * pan}px) scale(${mix(1.08, 1, move(t, 0, 1.9))})` })}><Counter prefix={cur()} from={p.bars.value * 0.16} to={p.bars.value} at={0} dur={1.8} size={230} glow="0 0 44px rgba(220,140,240,0.35)" /><TypeOn text={p.bars.pen} at={1.75} cps={22} style={{ fontFamily: KIT_FONTS.hand, fontSize: 110, letterSpacing: 0, fontWeight: 400 }} /></div>
       {t > 2.7 && <div style={at(960, 260)}><PenCircle at={3.0} color={p.accent} width={5} pad="-26px -60px -20px"><Words size={64} weight={600} text={p.bars.small} at={2.8} step={0.09} /><Words size={210} weight={700} text={p.bars.big} at={3.05} step={0.1} dur={0.5} style={{ marginTop: -8 }} /></PenCircle></div>}
     </Night>
   );

@@ -1,8 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { Award, BarChart3, Landmark, Target } from 'lucide-react';
 import { z } from 'zod';
 import { at, EASE_POP, Hit, KIT_FONTS, mix, move, PenCircle, Scene, SfxProvider, Squiggle, TypeOn, useT, Words } from '../motion-kit';
+import { Photo } from '../motion-kit/standin';
 import { seededRandom } from '../design-system/physics';
 
 /** crimson-paper: two colours only. Ivory paper, oxblood ink, pen marks for emotion. */
@@ -62,7 +63,7 @@ export const PaperPortrait: React.FC<{ p: CrimsonPaperProps }> = ({ p }) => {
           <TypeOn text={c} at={t2} cps={cps} style={{ ...pen, marginLeft: 22 }} />
         </div>
         <div style={{ position: 'absolute', left: 560, top: 380, width: 800, height: 600, background: `linear-gradient(180deg, ${RED}, #A3070B)` }} />
-        <div style={{ position: 'absolute', left: 560, top: 250, width: 800, height: 730, overflow: 'hidden' }}><Img src={staticFile(p.portrait)} style={{ position: 'absolute', height: 800, left: -300, top: -18, maxWidth: 'none', filter: DUO }} /></div>
+        <div style={{ position: 'absolute', left: 560, top: 250, width: 800, height: 730, overflow: 'hidden' }}><Photo cut src={p.portrait} style={{ position: 'absolute', height: 800, left: -300, top: -18, maxWidth: 'none', filter: DUO }} /></div>
         <div style={{ position: 'absolute', left: 560, top: 992 }}><TypeOn text={p.name} at={0.7} cps={22} size={60} weight={700} color={RED} /></div>
         <div style={{ position: 'absolute', right: 560, top: 1012 }}><TypeOn text={p.role} at={1} cps={40} size={30} weight={500} color={RED} style={{ letterSpacing: '-0.02em' }} /></div>
       </AbsoluteFill>
@@ -107,7 +108,7 @@ export const PaperTags: React.FC<{ p: CrimsonPaperProps }> = ({ p }) => {
     <Paper>
       <AbsoluteFill style={{ transform: `scale(${s})` }}>
         <div style={at(960, 520, { opacity: move(t, 0, 0.5), WebkitMaskImage: 'linear-gradient(#000 60%, transparent 98%)', maskImage: 'linear-gradient(#000 60%, transparent 98%)' })}><Institution /></div>
-        <div style={at(960 - 200 * move(t, 0.5, 0.6), 540, { width: 330, height: 330, borderRadius: '50%', background: `radial-gradient(circle at 50% 30%, #A60A0F, ${RED})`, border: '8px solid #F4F4E1', overflow: 'hidden', transform: `translate(-50%,-50%) scale(${move(t, 0.1, 0.5, EASE_POP)})`, boxShadow: '0 24px 50px rgba(60,0,0,0.22)' })}><Img src={staticFile(p.portrait)} style={{ position: 'absolute', height: 420, left: -212, top: 4, maxWidth: 'none', filter: DUO }} /></div>
+        <div style={at(960 - 200 * move(t, 0.5, 0.6), 540, { width: 330, height: 330, borderRadius: '50%', background: `radial-gradient(circle at 50% 30%, #A60A0F, ${RED})`, border: '8px solid #F4F4E1', overflow: 'hidden', transform: `translate(-50%,-50%) scale(${move(t, 0.1, 0.5, EASE_POP)})`, boxShadow: '0 24px 50px rgba(60,0,0,0.22)' })}><Photo cut src={p.portrait} style={{ position: 'absolute', height: 420, left: -212, top: 4, maxWidth: 'none', filter: DUO }} /></div>
         <div style={{ position: 'absolute', left: 960, top: 540, transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: 30 }}>{p.tags.map((g, i) => <Tag key={g} text={g} at={0.7 + i * 0.55} icon={icons[i]} />)}</div>
       </AbsoluteFill>
     </Paper>
@@ -125,7 +126,7 @@ export const PaperProof: React.FC<{ p: CrimsonPaperProps }> = ({ p }) => {
       <AbsoluteFill style={{ transform: `scale(${1 + t * 0.008})` }}>
         {cells.map(([x, y, w, h, dx, dy], i) => { const q = move(t, i * 0.09, 0.75); return (
           <div key={i} style={{ position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', transform: `translate(${dx * (1 - q)}px,${dy * (1 - q)}px)`, opacity: move(t, i * 0.09, 0.2) }}>
-            <Img src={staticFile(p.photos[i])} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 18%', filter: sep }} />
+            <Photo src={p.photos[i]} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 18%', filter: sep }} />
           </div>); })}
         {[[1068, 250, 158, 0.8], [742, 262, 128, 1.55]].map(([x, y, s, a], i) => { const k = move(t, 1.25 + i * 0.75, 0.5); return t > 1.25 + i * 0.75 && <div key={i} style={{ position: 'absolute', left: x, top: y, width: s, height: s, border: '7px solid #fff', transform: `rotate(${mix(24, i ? -4 : 9, k)}deg) scale(${mix(1.7, 1, k)})`, boxShadow: '0 0 34px rgba(255,255,255,0.9)', opacity: Math.min(1, k * 2) * (a ? 1 : 1) }} />; })}
         {p.proof.map((f, i) => <div key={f.big} style={{ position: 'absolute', left: label[i].l, top: label[i].tp, width: i === 2 ? 480 : undefined, textAlign: i === 2 ? 'right' : 'left' }}><TypeOn text={f.big} at={label[i].at} cps={24} size={96} weight={700} color={RED} />{f.small && <TypeOn text={f.small} at={label[i].at + 0.35} cps={30} size={52} weight={600} color={RED} style={{ marginTop: 2 }} />}<Hit name="slide" at={label[i].at} vol={0.6} /></div>)}

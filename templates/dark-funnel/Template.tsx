@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Presentation, User, Users, X } from 'lucide-react';
 import { z } from 'zod';
-import { at, Counter, DEFAULT_SPEAKER, GRADES, Hit, KIT_FONTS, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, Txt, useT, Vignette, Words } from '../motion-kit';
+import { cur, at, Counter, DEFAULT_SPEAKER, GRADES, Hit, KIT_FONTS, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, Txt, useT, Vignette, Words } from '../motion-kit';
 import { seededRandom, sineFloat } from '../design-system/physics';
 
 /** dark-funnel: near-black, silver line-work, one green dot. Looks expensive because it is quiet. */
@@ -74,7 +74,7 @@ export const FunnelChart: React.FC<{ p: DarkFunnelProps }> = ({ p }) => {
         </div>
         <div style={{ position: 'absolute', left: 300, top: 150 }}>
           <Txt size={42} weight={500} color="#747b79" style={{ opacity: move(t, 0.1, 0.4) }}>{p.chart.label}</Txt>
-          <Counter prefix="$" from={p.chart.value * 0.22} to={p.chart.value} at={0} dur={1.7} size={190} color="#F1F3F2" glow="0 0 40px rgba(255,255,255,0.15)" />
+          <Counter prefix={cur()} from={p.chart.value * 0.22} to={p.chart.value} at={0} dur={1.7} size={190} color="#F1F3F2" glow="0 0 40px rgba(255,255,255,0.15)" />
         </div>
       </AbsoluteFill>
     </Field>
@@ -129,7 +129,7 @@ export const FunnelRings: React.FC<{ p: DarkFunnelProps }> = ({ p }) => {
       {[0, 1].map((i) => { const k = move(t, amountsIn(i), 0.5); const dir = i ? 1 : -1; const d = `M${960 + dir * 190},350 V150 H${960 + dir * 350}`; return (
         <React.Fragment key={i}>
           <svg width="1920" height="1080" style={{ position: 'absolute' }}><path d={d} fill="none" stroke="#6b7270" strokeWidth="3" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} /></svg>
-          {t > amountsIn(i) + 0.1 && <Counter prefix="$" from={p.amounts[i] * 0.5} to={p.amounts[i]} at={amountsIn(i) + 0.1} dur={0.7} size={96} color="#F2F4F3" style={at(960 + dir * 575, 150, { opacity: k })} />}
+          {t > amountsIn(i) + 0.1 && <Counter prefix={cur()} from={p.amounts[i] * 0.5} to={p.amounts[i]} at={amountsIn(i) + 0.1} dur={0.7} size={96} color="#F2F4F3" style={at(960 + dir * 575, 150, { opacity: k })} />}
         </React.Fragment>); })}
     </Field>
   );

@@ -1,8 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { Bell, Bookmark, Camera, Clapperboard, Download, Globe, Layers, Megaphone, Menu, Mic, Palette, Search, Share2, ThumbsUp, UserRound } from 'lucide-react';
 import { z } from 'zod';
-import { at, DarkField, DEFAULT_SPEAKER, DigitWave, EASE_POP, GRADES, Hit, KIT_FONTS, Marker, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, Squiggle, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
+import { coin, at, DarkField, DEFAULT_SPEAKER, DigitWave, EASE_POP, GRADES, Hit, KIT_FONTS, Marker, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, Squiggle, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
+import { Photo } from '../motion-kit/standin';
 import { sineFloat, swiftSpring } from '../design-system/physics';
 
 /** big-number: credibility in one figure. The digits arrive as a wave, then the camera respects them. */
@@ -41,7 +42,7 @@ export const bigNumberDefaults: BigNumberProps = {
 };
 const Violet: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useT();
-  return <DarkField base="#07040F" glow="#2B1A56" at="24% 22%"><div style={{ position: 'absolute', left: 560, top: 250, whiteSpace: 'nowrap', fontFamily: KIT_FONTS.sans, fontWeight: 700, fontSize: 620, letterSpacing: '-0.03em', color: 'transparent', WebkitTextStroke: '3px rgba(150,120,235,0.13)', transform: `translateX(${-t * 26}px)` }}>$$$$$</div>{children}</DarkField>;
+  return <DarkField base="#07040F" glow="#2B1A56" at="24% 22%"><div style={{ position: 'absolute', left: 560, top: 250, whiteSpace: 'nowrap', fontFamily: KIT_FONTS.sans, fontWeight: 700, fontSize: 620, letterSpacing: '-0.03em', color: 'transparent', WebkitTextStroke: '3px rgba(150,120,235,0.13)', transform: `translateX(${-t * 26}px)` }}>{coin().repeat(5)}</div>{children}</DarkField>;
 };
 
 /** Caption passes BEHIND the hair: instantly tells the viewer this was edited by a human. */
@@ -66,7 +67,7 @@ export const NumberHero: React.FC<{ p: BigNumberProps }> = ({ p }) => {
       <div style={at(960, 540, { transform: `translate(-50%,-50%) translateY(${(1 - move(t, 0, 0.8)) * 90}px) scale(${z})` })}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 34, marginBottom: 8, marginLeft: 12 }}>
           <div style={{ width: mix(120, 372, move(t, 0.1, 0.6)), height: 124, borderRadius: 62, background: 'linear-gradient(90deg,#fff 40%,#8D74EE)', position: 'relative', overflow: 'hidden', boxShadow: '0 0 40px rgba(140,110,255,0.35)' }}>
-            {[0, 1, 2, 3].map((i) => { const s = swiftSpring(t - 0.15 - i * 0.12, { duration: 0.5, bounce: 0.25 }); return <div key={i} style={{ position: 'absolute', top: 9, left: 9 + i * 82, width: 106, height: 106, borderRadius: '50%', border: '6px solid #fff', background: i % 2 ? '#CFE0FF' : '#3F7DF0', overflow: 'hidden', transform: `scale(${s})`, display: 'grid', placeItems: 'center' }}>{i === 0 ? <Img src={staticFile(p.avatar)} style={{ width: '135%', height: '135%', objectFit: 'cover', objectPosition: '50% 12%' }} /> : <UserRound size={62} color={i % 2 ? '#3F7DF0' : '#fff'} fill={i % 2 ? '#3F7DF0' : '#fff'} />}</div>; })}
+            {[0, 1, 2, 3].map((i) => { const s = swiftSpring(t - 0.15 - i * 0.12, { duration: 0.5, bounce: 0.25 }); return <div key={i} style={{ position: 'absolute', top: 9, left: 9 + i * 82, width: 106, height: 106, borderRadius: '50%', border: '6px solid #fff', background: i % 2 ? '#CFE0FF' : '#3F7DF0', overflow: 'hidden', transform: `scale(${s})`, display: 'grid', placeItems: 'center' }}>{i === 0 ? <Photo src={p.avatar} style={{ width: '135%', height: '135%', objectFit: 'cover', objectPosition: '50% 12%' }} /> : <UserRound size={62} color={i % 2 ? '#3F7DF0' : '#fff'} fill={i % 2 ? '#3F7DF0' : '#fff'} />}</div>; })}
           </div>
           <Words size={98} weight={600} text={p.lead} at={0.2} step={0.15} />
         </div>
@@ -122,7 +123,7 @@ export const NumberPlayer: React.FC<{ p: BigNumberProps }> = ({ p }) => {
       <div style={{ position: 'absolute', left: 290, right: 290, top: 868, color: '#fff' }}>
         <Words size={52} weight={700} text={p.videoTitle} at={3.15} step={0.07} rise={0.5} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 26, opacity: move(t, 3.4, 0.4) }}>
-          <div style={{ width: 70, height: 70, borderRadius: '50%', overflow: 'hidden' }}><Img src={staticFile(p.avatar)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }} /></div>
+          <div style={{ width: 70, height: 70, borderRadius: '50%', overflow: 'hidden' }}><Photo src={p.avatar} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }} /></div>
           <div style={{ fontFamily: KIT_FONTS.sans, fontWeight: 700, fontSize: 30 }}>{p.channel}</div>
           <div style={{ background: '#fff', color: '#111', borderRadius: 30, padding: '13px 30px', fontFamily: KIT_FONTS.sans, fontWeight: 700, fontSize: 26 }}>Subscribe</div>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 16 }}>{([[ThumbsUp, '18K'], [Share2, 'Share'], [Bookmark, 'Save'], [Download, 'Download']] as const).map(([Ic, l]) => <div key={l} style={{ display: 'flex', gap: 12, alignItems: 'center', background: '#2a2b2a', borderRadius: 30, padding: '12px 24px', fontFamily: KIT_FONTS.sans, fontWeight: 600, fontSize: 25 }}><Ic size={28} />{l}</div>)}</div>

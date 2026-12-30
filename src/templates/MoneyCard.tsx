@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Check, Clapperboard, Megaphone, Plus, UserRound, X } from 'lucide-react';
 import { z } from 'zod';
-import { at, Counter, DEFAULT_SPEAKER, Flash, Hit, KIT_FONTS, Marker, mix, move, PenCircle, Scene, SfxProvider, Speaker, SpeakerSchema, StudioWall, Txt, TypeOn, useT, Words } from '../motion-kit';
+import { coin, cur, at, Counter, DEFAULT_SPEAKER, Flash, Hit, KIT_FONTS, Marker, mix, move, PenCircle, Scene, SfxProvider, Speaker, SpeakerSchema, StudioWall, Txt, TypeOn, useT, Words } from '../motion-kit';
 import { seededRandom, sineFloat, swiftSpring } from '../design-system/physics';
 
 /** money-card: one oversized UI object per thought, always caught mid-interaction. */
@@ -49,12 +49,12 @@ export const MoneyCounterCard: React.FC<{ p: MoneyCardProps }> = ({ p }) => {
       <div style={at(960, 540, { width: 1040, height: 730, borderRadius: 64, background: 'linear-gradient(180deg,#fff,#F1F1F0)', padding: '54px 60px', transform: `translate(-50%,-50%) translateX(${Math.sin(lunge * Math.PI) * 180}px) scale(${mix(0.56, 1.06, lunge) + t * 0.006}) rotateY(${(1 - inn) * -26 + Math.sin(lunge * Math.PI) * -12}deg) rotate(${(1 - inn) * -7}deg)`, filter: `blur(${Math.sin(lunge * Math.PI) * 5}px)`, opacity: move(t, 0, 0.15), boxShadow: '0 60px 140px rgba(0,0,0,0.6)' })}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}><Txt size={50} weight={600} color="#3a3a3a">{c.label}</Txt><div style={{ background: '#111', color: '#fff', borderRadius: 14, padding: '14px 22px', fontFamily: KIT_FONTS.sans, fontWeight: 600, fontSize: 26 }}>{c.chip}</div></div>
         <div style={{ position: 'relative', marginTop: 14 }}>
-          {hot > 0 && [-16, 16].map((o) => <Counter key={o} prefix="$" from={0} to={c.value} at={0.05} dur={1.85} size={186} color="#C00B16" style={{ position: 'absolute', left: o * hot, top: 0, opacity: hot * 0.45, filter: 'blur(5px)' }} />)}
-          <Counter prefix="$" from={0} to={c.value} at={0.05} dur={1.85} size={186} color={hot > 0.25 ? '#8E0A12' : '#0c0c0c'} />
+          {hot > 0 && [-16, 16].map((o) => <Counter key={o} prefix={cur()} from={0} to={c.value} at={0.05} dur={1.85} size={186} color="#C00B16" style={{ position: 'absolute', left: o * hot, top: 0, opacity: hot * 0.45, filter: 'blur(5px)' }} />)}
+          <Counter prefix={cur()} from={0} to={c.value} at={0.05} dur={1.85} size={186} color={hot > 0.25 ? '#8E0A12' : '#0c0c0c'} />
         </div>
         <Txt size={42} weight={600} color="#3a3a3a" style={{ marginTop: 34 }}>{c.goalLabel}</Txt>
         <div style={{ position: 'relative', height: 28, borderRadius: 14, background: '#CFCFCF', marginTop: 34, overflow: 'hidden' }}><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,#8E0A12,#5b4b16 45%,#1FBF4B 68%)', clipPath: `inset(0 ${100 - bar * 100}% 0 0 round 14px)` }} /></div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14 }}><Txt size={30} weight={600} color="#555">$0</Txt><Txt size={30} weight={600} color="#555">{c.goal}</Txt></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14 }}><Txt size={30} weight={600} color="#555">{cur()}0</Txt><Txt size={30} weight={600} color="#555">{c.goal}</Txt></div>
         <div style={{ position: 'absolute', left: 60, right: 60, bottom: 46, height: 124, borderRadius: 62, background: 'linear-gradient(180deg,#3b3f3c,#0d0f0e 55%)', boxShadow: 'inset 0 3px 0 rgba(255,255,255,0.25), 0 14px 26px rgba(0,0,0,0.3)', display: 'grid', placeItems: 'center' }}><Txt size={48} weight={600}>{c.button}</Txt></div>
       </div>
     </AbsoluteFill>
@@ -112,7 +112,7 @@ const Bundle: React.FC = () => {
       <polygon points={torn} fill="#5C1A66" /><polygon points={torn} fill="none" stroke="#F1B7F5" strokeWidth="5" strokeDasharray="22 26" />
       <rect x="24" y="24" width="282" height="592" rx="10" fill="#8E3D9C" /><rect x="42" y="44" width="246" height="552" rx="8" fill="none" stroke="#D996E2" strokeWidth="5" />
       {lines.map(([x, y, w], i) => <line key={i} x1={x} x2={Math.min(290, x + w)} y1={y} y2={y} stroke="#C67ED1" strokeOpacity="0.5" strokeWidth="3" />)}
-      {[150, 490].map((y) => <g key={y}><circle cx="165" cy={y} r="72" fill="#6B2577" stroke="#E2A8EA" strokeWidth="5" /><text x="165" y={y + 34} textAnchor="middle" fontSize="98" fontWeight="800" fill="#EBC0F0" fontFamily="Arial">$</text></g>)}
+      {[150, 490].map((y) => <g key={y}><circle cx="165" cy={y} r="72" fill="#6B2577" stroke="#E2A8EA" strokeWidth="5" /><text x="165" y={y + 34} textAnchor="middle" fontSize="98" fontWeight="800" fill="#EBC0F0" fontFamily="Arial">{coin()}</text></g>)}
       <rect x="6" y="268" width="318" height="104" fill="#D9A3E0" /><path d="M6,284H324M6,304H324M6,336H324M6,356H324" stroke="#B26BBD" strokeWidth="4" />
     </svg>
   );
@@ -138,7 +138,7 @@ export const MoneySearch: React.FC<{ p: MoneyCardProps }> = ({ p }) => {
     <StudioWall>
       <Hit name="pop" at={0.1} />{Array.from({ length: 10 }).map((_, i) => <Hit key={i} name="tick" at={0.35 + i * 0.13} vol={0.6} />)}
       <AbsoluteFill style={{ transform: `scale(${s})` }}>
-        <div style={at(960, 430, { transform: `translate(-50%,-50%) translateY(${(1 - move(t, 0.02, 0.45)) * 110}px)`, opacity: move(t, 0.02, 0.2) })}><div style={{ background: '#A9CDF9', padding: '14px 40px 18px 64px', position: 'relative' }}><Txt size={104} weight={700} color="#fff">{p.badge}</Txt><div style={{ position: 'absolute', left: -44, top: 32, width: 84, height: 84, borderRadius: '50%', background: '#fff', border: '6px solid #A9CDF9', display: 'grid', placeItems: 'center' }}><Txt size={52} weight={800} color="#7DB2F3">$</Txt></div></div></div>
+        <div style={at(960, 430, { transform: `translate(-50%,-50%) translateY(${(1 - move(t, 0.02, 0.45)) * 110}px)`, opacity: move(t, 0.02, 0.2) })}><div style={{ background: '#A9CDF9', padding: '14px 40px 18px 64px', position: 'relative' }}><Txt size={104} weight={700} color="#fff">{p.badge}</Txt><div style={{ position: 'absolute', left: -44, top: 32, width: 84, height: 84, borderRadius: '50%', background: '#fff', border: '6px solid #A9CDF9', display: 'grid', placeItems: 'center' }}><Txt size={52} weight={800} color="#7DB2F3">{coin()}</Txt></div></div></div>
         <div style={at(960, 580, { width: 1440, height: 116, borderRadius: 18, background: '#C6C7C7', display: 'flex', alignItems: 'center', padding: '0 40px', transform: `translate(-50%,-50%) scaleX(${mix(0.4, 1, move(t, 0.08, 0.5))})`, opacity: move(t, 0.08, 0.2) })}><TypeOn text={p.search} at={0.35} cps={32} size={54} weight={600} color="#141414" caret /><Plus size={46} color="#333" style={{ marginLeft: 'auto' }} /></div>
       </AbsoluteFill>
     </StudioWall>

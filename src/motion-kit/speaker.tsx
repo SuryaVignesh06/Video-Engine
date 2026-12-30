@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, staticFile, useVideoConfig } from 'remotion';
 import { z } from 'zod';
+import { DrawnPerson, isMissingSample } from './standin';
 
 /**
  * Footage slot shared by every speaker template.
@@ -40,9 +41,10 @@ export const GRADES: Record<'warmNight' | 'violetNight' | 'greyRoom' | 'natural'
 const isImage = (s: string) => /\.(png|jpe?g|webp)$/i.test(s);
 const url = (s: string) => (/^https?:/.test(s) ? s : staticFile(s));
 
-const Clip: React.FC<{ src: string; startSec: number; transparent?: boolean; style: React.CSSProperties }> = ({ src, startSec, transparent, style }) => {
+const Clip: React.FC<{ src: string; startSec: number; transparent?: boolean; style: React.CSSProperties; faceX: number }> = ({ src, startSec, transparent, style, faceX }) => {
   const { fps } = useVideoConfig();
   const css: React.CSSProperties = { position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', ...style };
+  if (isMissingSample(src)) return <div style={css}><DrawnPerson x={faceX} part={transparent ? 'fg' : 'both'} /></div>;
   if (isImage(src)) return <Img src={url(src)} style={css} />;
   return <OffthreadVideo src={url(src)} muted transparent={transparent} startFrom={Math.round(startSec * fps)} style={css} />;
 };
@@ -68,10 +70,10 @@ export const Speaker: React.FC<{
   const cam: React.CSSProperties = { transform: `translateX(${shiftX}px) scale(${shiftX ? safeZoom : zoom})`, transformOrigin: `${speaker.faceX * 100}% 42%` };
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
-      {speaker.bg && <Clip src={speaker.bg} startSec={start} style={{ ...cam, filter: grade.bg }} />}
+      {speaker.bg && <Clip src={speaker.bg} faceX={speaker.faceX} startSec={start} style={{ ...cam, filter: grade.bg }} />}
       {grade.tint && <AbsoluteFill style={{ background: grade.tint, mixBlendMode: 'screen' }} />}
       {behind && <AbsoluteFill>{behind}</AbsoluteFill>}
-      {speaker.fg && (behind || grade !== GRADES.natural) && <Clip src={speaker.fg} startSec={start} transparent style={{ ...cam, filter: grade.fg }} />}
+      {speaker.fg && (behind || grade !== GRADES.natural) && <Clip src={speaker.fg} faceX={speaker.faceX} startSec={start} transparent style={{ ...cam, filter: grade.fg }} />}
       {children}
     </AbsoluteFill>
   );

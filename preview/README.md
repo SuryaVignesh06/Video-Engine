@@ -2,6 +2,14 @@
 
 Side-by-side canvas preview images rendered directly by **Remotion (JavaScript/TypeScript)** from each template in [`../templates/`](../templates/INDEX.md).
 
+- [`speaker-launch.png`](./speaker-launch.png) — A person talks, graphics beside, over and behind them
+- [`boardroom.png`](./boardroom.png) — Swiss corporate grid, professional 16:9
+- [`dark-keynote.png`](./dark-keynote.png) — Black product stage, professional 16:9
+- [`blueprint-flow.png`](./blueprint-flow.png) — One large drawing the camera travels over, professional 16:9
+- [`cursor-canvas.png`](./cursor-canvas.png) — Named cursors do all the work
+- [`glass-launch.png`](./glass-launch.png) — White glass tiles and an acting cursor
+- [`cutout-pop.png`](./cutout-pop.png) — Loud paper cut-outs
+- [`pixel-story.png`](./pixel-story.png) — Pixel-art people and a rocket
 - [`depth-text.png`](./depth-text.png) — Words hang in the room at different depths
 - [`founder-story.png`](./founder-story.png) — Word-speed story with prints, article and steps
 - [`podcast-glow.png`](./podcast-glow.png) — Glowing condensed titles behind the head

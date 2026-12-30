@@ -1,0 +1,109 @@
+{
+  "slug": "glass-launch",
+  "name": "Glass Launch",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateGlassLaunch",
+  "sourceFile": "src/templates/GlassLaunch.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "category": "Scene-list film, wide and reel",
+  "previewFrame": 330,
+  "bestFor": "App, SaaS, AI tool or service launches; anything that should feel premium, calm and clear",
+  "aliases": [
+    "glass",
+    "glass launch",
+    "white glass",
+    "saas launch",
+    "product launch",
+    "app launch",
+    "launch film",
+    "apple style launch",
+    "jockey"
+  ],
+  "referenceVideo": "Klickpin SaaS launch film with glass tiles and an acting cursor (85.6s, 736x414, 30fps)",
+  "visualLanguage": "White space, warm light, glass tiles with a glowing rim, floating cards, and one cursor that does the acting. Words blur in warm and settle to ink.",
+  "music": "BGM/discover.mp3",
+  "typography": "InterTight 700 at -0.045em, accent words in Instrument Serif italic with the brand gradient",
+  "scenes": [
+    {
+      "name": "words",
+      "what": "One line in the middle, cards of items drifting round it",
+      "use": "Open on the world or the problem. Items become the cards",
+      "maxItems": 9,
+      "draft": true
+    },
+    {
+      "name": "list",
+      "what": "A glass panel shuffles while one pill at a time clicks through items",
+      "use": "Name 3 to 5 pains or features, 1 to 3 words each",
+      "maxItems": 6
+    },
+    {
+      "name": "alerts",
+      "what": "Warning cards pile up with a shake",
+      "use": "The cost of the problem",
+      "maxItems": 6
+    },
+    {
+      "name": "reveal",
+      "what": "The logo tile flies in and lands",
+      "use": "The turn. Say the name here",
+      "draft": true
+    },
+    {
+      "name": "grid",
+      "what": "A wall of rounded tiles that breathes",
+      "use": "Everything it covers",
+      "maxItems": 9
+    },
+    {
+      "name": "phone",
+      "what": "A tilted phone, the cursor presses, items tick off. sub = button label",
+      "use": "The product in use",
+      "maxItems": 5
+    },
+    {
+      "name": "prompt",
+      "what": "A question types itself (sub), then items arrive as answers",
+      "use": "AI, search or support products",
+      "maxItems": 4
+    },
+    {
+      "name": "number",
+      "what": "value counts up with prefix and suffix while cards fly past",
+      "use": "One true figure",
+      "maxItems": 9
+    },
+    {
+      "name": "end",
+      "what": "Logo, name, tagline, web address clicked by the cursor",
+      "use": "Always last"
+    }
+  ],
+  "arc": "words > list or alerts > reveal > grid or prompt > phone > number > end",
+  "motionRules": [
+    "One idea per scene, 2 to 7 words.",
+    "One accent word per line, the word you would stress out loud.",
+    "The problem takes at most a third of the film; the reveal lands before 10 s.",
+    "Real screenshots in images beat drawn cards every time.",
+    "Skip number unless there is a true figure."
+  ],
+  "avoid": [
+    "More than 9 scenes under 30 s",
+    "Dark or neon accents: pick a warm or clear mid-tone",
+    "A prompt scene for a business that has nothing to ask"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say",
+    "sfx": "true or false"
+  },
+  "input": "script"
+}

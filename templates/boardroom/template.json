@@ -1,0 +1,131 @@
+{
+  "slug": "boardroom",
+  "name": "Boardroom",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateBoardroom",
+  "sourceFile": "src/templates/Boardroom.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "input": "script",
+  "category": "Professional 16:9, script to motion graphics",
+  "previewFrame": 330,
+  "bestFor": "Company profiles, reports, investor and client updates, B2B services, consulting, real estate, finance; made for 16:9",
+  "aliases": [
+    "boardroom",
+    "corporate",
+    "swiss",
+    "company profile",
+    "annual report",
+    "investor update",
+    "business film",
+    "professional"
+  ],
+  "referenceVideo": "Original design: Swiss grid and annual-report layout",
+  "visualLanguage": "Cool paper white, deep ink and one hot colour in flat blocks. Big type set hard left, hairlines, figures that count, sheets that change as six sliding columns.",
+  "music": "BGM/discover.mp3",
+  "typography": "InterTight 600 at -0.05em, set left",
+  "scenes": [
+    {
+      "name": "cover",
+      "what": "Title bottom left, picture or colour blocks right. sub = small line",
+      "use": "Open"
+    },
+    {
+      "name": "statement",
+      "what": "Huge words on dark ink with a bar of accent",
+      "use": "The point, the promise",
+      "draft": true
+    },
+    {
+      "name": "agenda",
+      "what": "Numbered rows, a block of colour moves down them",
+      "use": "What is coming, services, steps",
+      "maxItems": 6,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "figures",
+      "what": "Up to 4 colour panels. \"Label|1,240\"",
+      "use": "Results that are true",
+      "maxItems": 4,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "chart",
+      "what": "Bars from zero, last one lit. \"Q1|180\"",
+      "use": "Growth or change over time",
+      "maxItems": 8,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "compare",
+      "what": "The sheet splits. \"old|new\", sub \"Before|Now\"",
+      "use": "Before and after, us and them",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "timeline",
+      "what": "A line runs through the years. \"2021|First client\"",
+      "use": "History, roadmap",
+      "maxItems": 6,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "photo",
+      "what": "Picture with a block of words over the corner",
+      "use": "People, places, product",
+      "draft": true
+    },
+    {
+      "name": "quote",
+      "what": "Exact words somebody said, sub = who",
+      "use": "Only with a real quote",
+      "needs": [
+        "sub"
+      ]
+    },
+    {
+      "name": "number",
+      "what": "One figure across the sheet",
+      "use": "One true figure"
+    },
+    {
+      "name": "end",
+      "what": "Name, line, call to action, web address",
+      "use": "Always last"
+    }
+  ],
+  "arc": "cover > statement > agenda > figures > chart or timeline > compare > photo > end",
+  "motionRules": [
+    "One hot colour. Everything else is ink, paper and one cool tone.",
+    "Real photos in images lift this more than anything else.",
+    "Numbers only as the user gave them, with their unit."
+  ],
+  "avoid": [
+    "Rounded, bubbly brands: use glass-launch or cutout-pop",
+    "Two data sheets in a row without a sentence between them"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say, clip",
+    "sfx": "true or false"
+  }
+}

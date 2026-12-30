@@ -454,23 +454,6 @@ export const AppleEcosystemUI: React.FC<AppleEcosystemUIProps> = ({
         </span>
       </div>
 
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 52,
-          left: 86,
-          right: 86,
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontFamily: FONT_FAMILIES.jetbrains,
-          fontSize: 16,
-          letterSpacing: '0.18em',
-          color: '#94A3B8',
-        }}
-      >
-        <span>TEMPLATE · APPLE-ECOSYSTEM-UI</span>
-        <span>9:16 JS/TS</span>
-      </div>
     </AbsoluteFill>
   );
 };

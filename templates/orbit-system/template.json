@@ -99,5 +99,12 @@
     ],
     "not": "This is not a *content problem.*"
   },
-  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "aliases": [
+    "orbit",
+    "system",
+    "circuit"
+  ],
+  "music": "BGM/discover.mp3",
+  "allowPurple": "the template is blue or violet on purpose"
 }

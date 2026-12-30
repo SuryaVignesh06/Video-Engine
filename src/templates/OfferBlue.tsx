@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { UserRound } from 'lucide-react';
 import { z } from 'zod';
-import { at, Counter, DEFAULT_SPEAKER, EASE_POP, GRADES, Hit, KIT_FONTS, Marker, mix, move, parseAccent, Scene, SfxProvider, Smear, Speaker, SpeakerSchema, Squiggle, StudioWall, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
+import { coin, cur, at, Counter, DEFAULT_SPEAKER, EASE_POP, GRADES, Hit, KIT_FONTS, Marker, mix, move, parseAccent, Scene, SfxProvider, Smear, Speaker, SpeakerSchema, Squiggle, StudioWall, Txt, TypeOn, useT, Vignette, Words } from '../motion-kit';
 import { sineFloat, swiftSpring } from '../design-system/physics';
 
 /** offer-blue: sales diagrams with one hue and three tints. Teaches an offer in seven shots. */
@@ -54,8 +54,8 @@ export const OfferButton: React.FC<{ p: OfferBlueProps }> = ({ p }) => {
           <div style={{ position: 'absolute', left: 12, right: 12, bottom: -84, height: 190, borderRadius: 62, background: '#C4D8F5', transform: `translateY(${(1 - move(t, 0.7, 0.45)) * -92}px)`, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 22 }}><Txt size={40} weight={600} color="#10264f">{b.cta}</Txt></div>
           <div style={{ position: 'relative', width: 1130, height: 370, borderRadius: 74, background: `linear-gradient(180deg,#2A6BDF,${B})`, overflow: 'hidden', boxShadow: g > 0.05 ? `0 0 ${g * 120}px rgba(30,220,90,0.7)` : '0 30px 70px rgba(27,87,196,0.28)' }}>
             <Txt size={40} weight={600} color="#CFE0FF" style={{ position: 'absolute', left: 66, top: 34 }}>{b.label}</Txt>
-            {g > 0.05 && [-26, 26].map((o) => <Txt key={o} size={270} weight={700} color="#27F06A" style={at(565 + o * g, 212, { opacity: g * 0.6, filter: 'blur(9px)' })}>${b.stopAt.toLocaleString('en-US')}</Txt>)}
-            <div style={at(565, 212)}>{first ? <Counter prefix="$" from={b.stopAt * 0.3} to={b.stopAt} at={0.2} dur={mil - 0.2} size={270} color={g > 0.3 ? '#3BFF7D' : '#fff'} /> : <Counter prefix="$" from={b.stopAt} to={b.value} at={mil + 0.35} dur={0.8} size={270} />}</div>
+            {g > 0.05 && [-26, 26].map((o) => <Txt key={o} size={270} weight={700} color="#27F06A" style={at(565 + o * g, 212, { opacity: g * 0.6, filter: 'blur(9px)' })}>{cur()}{b.stopAt.toLocaleString('en-US')}</Txt>)}
+            <div style={at(565, 212)}>{first ? <Counter prefix={cur()} from={b.stopAt * 0.3} to={b.stopAt} at={0.2} dur={mil - 0.2} size={270} color={g > 0.3 ? '#3BFF7D' : '#fff'} /> : <Counter prefix={cur()} from={b.stopAt} to={b.value} at={mil + 0.35} dur={0.8} size={270} />}</div>
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@ export const OfferPings: React.FC<{ p: OfferBlueProps }> = ({ p }) => {
   const spots = [[320, 520, 0.9, 0, true, 0.25], [1590, 610, 0.95, 0, false, 0.4], [1500, 250, 0.72, 1.5, true, 0.65], [1650, 910, 1.55, 8, false, 0.85], [250, 170, 0.75, 2, true, 1.05], [240, 880, 1.25, 5, false, 1.25]] as const;
   const card = (i: number) => { const [x, y, s, b, , a] = spots[i]; const q = swiftSpring(t - a, { duration: 0.55, bounce: 0.22 }); if (t < a) return null; return (
     <div key={i} style={at(x, y + sineFloat(t * 30, 30, 9 * s, 4.4, i), { width: 600, height: 138, borderRadius: 30, background: 'rgba(16,22,34,0.86)', border: '2px solid rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', gap: 24, padding: '0 26px', filter: `blur(${b + (1 - q) * 12}px)`, opacity: Math.min(1, q * 1.4), transform: `translate(-50%,-50%) translateY(${(1 - q) * 80}px) scale(${s})`, boxShadow: '0 24px 50px rgba(0,0,0,0.45)' })}>
-      <div style={{ width: 84, height: 84, borderRadius: 20, background: 'linear-gradient(160deg,#4B8BFF,#1B57C4)', display: 'grid', placeItems: 'center' }}><Txt size={54} weight={800}>$</Txt></div>
+      <div style={{ width: 84, height: 84, borderRadius: 20, background: 'linear-gradient(160deg,#4B8BFF,#1B57C4)', display: 'grid', placeItems: 'center' }}><Txt size={54} weight={800}>{coin()}</Txt></div>
       <div><Txt size={32} weight={700}>{p.pings.app}</Txt><Txt size={27} weight={500} color="#C9D3E6" style={{ marginTop: 9, letterSpacing: '-0.02em' }}>{p.pings.text}</Txt></div><Txt size={20} weight={500} color="#7f8aa0" style={{ position: 'absolute', right: 24, top: 20 }}>now</Txt>
     </div>); };
   return (
@@ -108,8 +108,8 @@ export const OfferLadder: React.FC<{ p: OfferBlueProps }> = ({ p }) => {
       <Smear x={v} style={{ position: 'absolute', inset: 0 }}>
         {p.ladder.map((val, i) => { const x = 960 + (i - pos) * gap; const on = move(t, 0.25 + i * 0.6, 0.55); const dist = Math.abs(i - pos); return (
           <div key={i} style={at(x, 510, { opacity: Math.max(0.12, 1 - Math.max(0, pos - i) * 0.42) * (i - pos > 1.6 ? 0 : 1), transform: `translate(-50%,-50%) scale(${mix(1.12, 0.92, Math.min(1, dist))})`, display: 'flex', flexDirection: 'column', alignItems: 'center' })}>
-            <div style={{ position: 'relative', width: 190, height: 190, display: 'grid', placeItems: 'center' }}><svg width="190" height="190" style={{ position: 'absolute', transform: 'rotate(-90deg)' }}><circle cx="95" cy="95" r="86" fill="none" stroke={B} strokeWidth="11" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - on} strokeLinecap="round" /></svg><Txt size={126} weight={800} color={B}>$</Txt></div>
-            <div style={{ opacity: on, marginTop: 18 }}><Counter prefix="$" from={i ? p.ladder[i - 1] : 0} to={val} at={0.25 + i * 0.6} dur={0.55} size={92} color={B} /></div>
+            <div style={{ position: 'relative', width: 190, height: 190, display: 'grid', placeItems: 'center' }}><svg width="190" height="190" style={{ position: 'absolute', transform: 'rotate(-90deg)' }}><circle cx="95" cy="95" r="86" fill="none" stroke={B} strokeWidth="11" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - on} strokeLinecap="round" /></svg><Txt size={126} weight={800} color={B}>{coin()}</Txt></div>
+            <div style={{ opacity: on, marginTop: 18 }}><Counter prefix={cur()} from={i ? p.ladder[i - 1] : 0} to={val} at={0.25 + i * 0.6} dur={0.55} size={92} color={B} /></div>
           </div>); })}
       </Smear>
     </StudioWall>

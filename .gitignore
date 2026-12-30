@@ -27,8 +27,12 @@ output/*
 !output/README.md
 public/*
 !public/.gitkeep
+!public/template-kit/
+public/template-kit/*
+!public/template-kit/sfx/
 projects/*
 templates/*/preview.mp4
+templates/*/preview-reel.mp4
 BGM/*.mp3
 BGM/*.wav
 BGM/*.m4a

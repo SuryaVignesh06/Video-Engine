@@ -1,5 +1,55 @@
 {
   "schema_version": "1.0.0",
   "description": "Background music catalog for the Antigravity Video Editing Engine. Drop songs into BGM/ and ask to index them for automatic mood/BPM matching and sidechain ducking.",
-  "tracks": []
+  "tracks": [
+    {
+      "file": "cat-walk.mp3",
+      "title": "Cat Walk, Arulo",
+      "source": "Mixkit (Mixkit Stock Music Free License; check it before paid ads)",
+      "mood": "confident, funky, bold",
+      "bpm": 129.9
+    },
+    {
+      "file": "mountains.mp3",
+      "title": "Mountains, Andrew Ev",
+      "source": "Mixkit (Mixkit Stock Music Free License; check it before paid ads)",
+      "mood": "driving, uplifting, builds to a drop",
+      "bpm": 122
+    },
+    {
+      "file": "discover.mp3",
+      "title": "Discover, Eugenio Mininni",
+      "source": "Mixkit (Mixkit Stock Music Free License; check it before paid ads)",
+      "mood": "warm, hopeful, calm",
+      "bpm": 85
+    },
+    {
+      "file": "mixkit-598.mp3",
+      "title": "Mixkit track 598",
+      "source": "Mixkit (Mixkit Stock Music Free License; check it before paid ads)",
+      "mood": "emotional, cinematic, big return at 183.9 s",
+      "bpm": null
+    },
+    {
+      "file": "own/calm.mp3",
+      "title": "Calm bed",
+      "source": "Made here with scripts/make_beds.py. Free to use and share",
+      "mood": "warm, clear, patient",
+      "bpm": 92
+    },
+    {
+      "file": "own/drive.mp3",
+      "title": "Drive bed",
+      "source": "Made here with scripts/make_beds.py. Free to use and share",
+      "mood": "driving, bright, confident",
+      "bpm": 122
+    },
+    {
+      "file": "own/deep.mp3",
+      "title": "Deep bed",
+      "source": "Made here with scripts/make_beds.py. Free to use and share",
+      "mood": "cinematic, slow, serious",
+      "bpm": 78
+    }
+  ]
 }

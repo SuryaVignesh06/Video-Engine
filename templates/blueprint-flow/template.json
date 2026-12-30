@@ -1,0 +1,121 @@
+{
+  "slug": "blueprint-flow",
+  "name": "Blueprint Flow",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateBlueprintFlow",
+  "sourceFile": "src/templates/BlueprintFlow.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "input": "script",
+  "category": "Professional 16:9, script to motion graphics",
+  "previewFrame": 175,
+  "bestFor": "Explaining how something works: processes, logistics, software, engineering, education, onboarding; made for 16:9",
+  "aliases": [
+    "blueprint",
+    "blueprint flow",
+    "process",
+    "how it works",
+    "diagram",
+    "explainer",
+    "flowchart",
+    "workflow"
+  ],
+  "referenceVideo": "Original design: one large technical drawing the camera travels over",
+  "visualLanguage": "Strong blue drawing paper with a white grid. Lines draw themselves, plates fill as they are reached, a yellow dot leads the eye, and the camera travels from one part of the drawing to the next.",
+  "music": "BGM/mountains.mp3",
+  "typography": "InterTight 600 in white, one word in the accent",
+  "scenes": [
+    {
+      "name": "question",
+      "what": "Words inside a measured frame",
+      "use": "Open with the question people ask",
+      "draft": true
+    },
+    {
+      "name": "flow",
+      "what": "Stops in a row, the camera follows a dot, then pulls back",
+      "use": "A process",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "loop",
+      "what": "A circle that keeps turning through its items",
+      "use": "A cycle",
+      "maxItems": 6,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "layers",
+      "what": "A stack opens up. Top item first",
+      "use": "What sits underneath",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "split",
+      "what": "One box feeds many. text = the box",
+      "use": "One source, many places",
+      "maxItems": 6,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "chart",
+      "what": "A plotted line with the last point called out. \"Mon|9\"",
+      "use": "Change over time",
+      "maxItems": 8,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "checks",
+      "what": "Boxes ticked by hand",
+      "use": "What you get",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "number",
+      "what": "A figure with a dimension line",
+      "use": "One true figure"
+    },
+    {
+      "name": "end",
+      "what": "Name in a drawn frame, button fills",
+      "use": "Always last"
+    }
+  ],
+  "arc": "question > flow > layers or split > loop > chart > checks > end",
+  "motionRules": [
+    "Say the step as the dot reaches it.",
+    "Items are 1 or 2 words. The voice carries the detail.",
+    "ink is the paper colour here: keep it strong and mid-dark."
+  ],
+  "avoid": [
+    "A light ink colour: white lines need contrast",
+    "Feelings and stories: use pixel-story"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say, clip",
+    "sfx": "true or false"
+  }
+}

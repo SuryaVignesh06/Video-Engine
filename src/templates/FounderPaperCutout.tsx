@@ -420,19 +420,6 @@ export const FounderPaperCutout: React.FC<FounderPaperCutoutProps> = ({
       </div>
 
       {/* Template canvas pill label */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 46,
-          left: 86,
-          fontFamily: FONT_FAMILIES.jetbrains,
-          fontSize: 16,
-          letterSpacing: '0.18em',
-          color: '#9CA3AF',
-        }}
-      >
-        TEMPLATE · FOUNDER-PAPER-CUTOUT · 9:16 JS/REMOTION
-      </div>
     </AbsoluteFill>
   );
 };

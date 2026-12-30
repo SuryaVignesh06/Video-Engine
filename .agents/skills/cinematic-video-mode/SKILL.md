@@ -12,6 +12,8 @@ description: >-
 
 # Cinematic Lighting, Editing & Motion Graphics Mode
 
+> For a clip of a person use the newer [`cinematic-look`](../cinematic-look/SKILL.md) first: one command for LUT, split light that follows the face and clean background blur. This page is for hand-built edits with `engine.cli`.
+
 Transform standard A-roll footage into **theatrical, film-grade productions**
 where footage, lighting, sound, captions, and motion graphics obey the exact
 same physical camera lens and lighting rules. Zero bright-white SaaS popups,

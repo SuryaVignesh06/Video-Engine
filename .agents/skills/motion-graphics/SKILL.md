@@ -38,7 +38,7 @@ React 19 + GSAP + Three.js)** backed by `src/design-system/physics.ts` and
 
 ## 0. When the User Names a Template
 
-The 18 templates are listed in `templates/INDEX.md`. If the user names one, that
+The 26 templates are listed in `templates/INDEX.md`, and `scripts/film.mjs` takes any of them from brief to finished video (steps in `.agents/skills/video-template/SKILL.md`). If the user names one, that
 is the style decision. Skip the 3 Directions Gate and do this:
 
 1. Read `templates/<slug>/README.md` and `template.json` (scenes, motion rules,
@@ -50,7 +50,9 @@ is the style decision. Skip the 3 Directions Gate and do this:
    components. Never edit the template itself for one job.
 4. Time words to the voice (`times` on `Words`), then render a mockup with
    `--still --out` before the full video.
-5. Kit templates are 16:9. For 9:16 build a new layout with the same parts. Do
+5. Kit templates are 16:9. The scene-list templates (`speaker-launch`, `boardroom`,
+   `dark-keynote`, `blueprint-flow`, `cursor-canvas`, `glass-launch`, `cutout-pop`, `pixel-story`) come in
+   both sizes. For a 9:16 kit template build a new layout with the same parts. Do
    not crop or squeeze.
 
 If no template is named, recommend the closest one in a sentence and say why.

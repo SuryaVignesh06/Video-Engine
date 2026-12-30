@@ -11,7 +11,7 @@ const latin = ['latin'] as ['latin'];
 /** The five voices measured in the reference set, plus the two already in the engine. */
 export const KIT_FONTS = {
   /** Tight grotesque: 80% of all on-screen words. Always -0.045em tracking. */
-  sans: loadInterTight('normal', { weights: ['400', '500', '600', '700', '800'], subsets: latin }).fontFamily,
+  sans: loadInterTight('normal', { weights: ['300', '400', '500', '600', '700', '800'], subsets: latin }).fontFamily,
   /** Emotional / emphasised word. Always italic, always 1.2-1.6x the sans size. */
   serif: loadInstrumentSerif('italic', { weights: ['400'], subsets: latin }).fontFamily,
   /** Condensed caps for podcast titles that sit behind the speaker. */

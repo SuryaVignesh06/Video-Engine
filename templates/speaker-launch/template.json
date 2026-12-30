@@ -1,0 +1,183 @@
+{
+  "slug": "speaker-launch",
+  "name": "Speaker Launch",
+  "film": true,
+  "sizes": [
+    "wide",
+    "reel"
+  ],
+  "compositionId": "TemplateSpeakerLaunch",
+  "sourceFile": "src/templates/SpeakerLaunch.tsx",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "input": "person",
+  "category": "Your clip plus motion graphics, wide and reel",
+  "previewFrame": 125,
+  "allowPurple": "1",
+  "bestFor": "You send a clip of a person talking. Words and graphics go beside, over and behind them, and full-screen graphics take over while the voice goes on",
+  "aliases": [
+    "speaker",
+    "speaker launch",
+    "talking head",
+    "person",
+    "my video",
+    "my clip",
+    "person with graphics",
+    "founder talking",
+    "halmarr"
+  ],
+  "referenceVideo": "Founder ad with cut-out graphics (68.8 s, about 32 cuts, half person and half full-screen graphics)",
+  "visualLanguage": "A real person framed with space for words. Thin sans and italic serif lines slide in on the spoken word. Black or white screens with moving coloured light carry the data shots.",
+  "music": "BGM/discover.mp3",
+  "typography": "InterTight 300 and 400 leaning, accent words in Instrument Serif italic",
+  "scenes": [
+    {
+      "name": "clip",
+      "what": "The clip alone, edge to edge, without any graphics",
+      "use": "Written by film.mjs grade: colour, light and background blur only",
+      "onCamera": true
+    },
+    {
+      "name": "person",
+      "what": "Just the person, with captions word by word",
+      "use": "A line that needs their face. Keep it under 3 s",
+      "onCamera": true
+    },
+    {
+      "name": "side",
+      "what": "Lines of words slide in beside the head like a staircase. mood: left, right or both. \" / \" breaks a line",
+      "use": "The workhorse. 3 to 7 words they really say",
+      "onCamera": true,
+      "draft": true
+    },
+    {
+      "name": "behind",
+      "what": "One giant word stands behind the head, cut out properly. sub = small line under",
+      "use": "The strongest word in the film. Once, at most twice",
+      "onCamera": true,
+      "needs": [
+        "text"
+      ]
+    },
+    {
+      "name": "chips",
+      "what": "Words with a strip of tiles that fills up",
+      "use": "Naming 2 to 5 parts, tools or skills",
+      "onCamera": true,
+      "maxItems": 5,
+      "needs": [
+        "images|items"
+      ]
+    },
+    {
+      "name": "rows",
+      "what": "A list beside the head, one row steps forward. value = which row, \"Name|note\"",
+      "use": "A funnel, a process, or the one that matters",
+      "onCamera": true,
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "alert",
+      "what": "The accent word gets a solid box, a ticket slides in with value and sub",
+      "use": "A loss, a warning, a count that is true",
+      "onCamera": true,
+      "needs": [
+        "text"
+      ]
+    },
+    {
+      "name": "frames",
+      "what": "White-framed pictures slide in beside the person",
+      "use": "Their real work or screenshots",
+      "onCamera": true,
+      "needs": [
+        "images"
+      ]
+    },
+    {
+      "name": "title",
+      "what": "Full screen: words start far too big and settle. mood \"light\" for white",
+      "use": "The claim, the turn, the name",
+      "draft": true
+    },
+    {
+      "name": "cards",
+      "what": "Full screen: up to 3 cards. \"Label|34%|note\" or \"Label|482|180,240,482\" draws the chart",
+      "use": "Figures they gave you",
+      "maxItems": 3,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "globe",
+      "what": "Full screen: a dotted globe rises, items land on it as pins",
+      "use": "Places, channels, audience",
+      "maxItems": 6
+    },
+    {
+      "name": "tile",
+      "what": "Full screen: the person shrinks to a live tile in a row of others. \"Top / *bottom*\"",
+      "use": "Where they fit in, tools they work with",
+      "onCamera": true,
+      "maxItems": 4,
+      "needs": [
+        "images|items"
+      ]
+    },
+    {
+      "name": "screen",
+      "what": "Full screen: a monitor plays images, or items as slides",
+      "use": "Showing the work",
+      "maxItems": 6,
+      "needs": [
+        "images|items"
+      ]
+    },
+    {
+      "name": "docs",
+      "what": "Full screen: pages stack up. \"Title|one line\"",
+      "use": "A method, a plan, what you get",
+      "maxItems": 5,
+      "needs": [
+        "items"
+      ]
+    },
+    {
+      "name": "number",
+      "what": "Full screen: value counts up",
+      "use": "One true figure"
+    },
+    {
+      "name": "end",
+      "what": "The button grows, is pressed, the name lands",
+      "use": "Always last"
+    }
+  ],
+  "arc": "side > title > chips > behind > rows or cards > person > docs > side > end",
+  "motionRules": [
+    "Change the picture every 2 to 3 seconds. Never two on-camera scenes of the same kind in a row.",
+    "About half the film is the person, half is full screen. The voice never stops in between.",
+    "On-screen words are words they say, in the same order: then each one lands as it is spoken.",
+    "Show their face within the first 2 seconds and again right before the end.",
+    "Borrow scenes from other templates for the full-screen half: \"cursor-canvas/prompt\", \"boardroom/chart\"."
+  ],
+  "avoid": [
+    "Text over the eyes or mouth",
+    "Repeating the whole sentence on screen: pick the 3 to 7 words that matter",
+    "Changing how the person looks. Colour, light and blur only when asked, faces are never retouched"
+  ],
+  "props": {
+    "brand": "name, tagline, url, cta, logo (file in public/ or \"\"), accent, accent2, ink",
+    "scenes": "kind, text, sec, plus sub, items, images, value, prefix, suffix, mood, say, clip",
+    "sfx": "true or false",
+    "speaker": "written by \"film.mjs person\": video, cutout, ratio and where the head is",
+    "captions": "\"auto\" (only on person scenes), \"all\" or \"off\""
+  }
+}

@@ -100,5 +100,12 @@
       ]
     }
   },
-  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer."
+  "audio": "Built-in hits from public/template-kit/sfx, aligned on their peak. Pass \"sfx\": false for a silent graphics layer.",
+  "aliases": [
+    "funnel",
+    "dark chart",
+    "black silver"
+  ],
+  "music": "BGM/discover.mp3",
+  "money": true
 }

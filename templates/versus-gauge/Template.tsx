@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { BarChart3, FileCheck2, Lightbulb, Palette, PenTool } from 'lucide-react';
 import { z } from 'zod';
-import { at, Counter, DEFAULT_SPEAKER, EASE_POP, GRADES, Hit, KIT_FONTS, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, useT, Vignette, Words } from '../motion-kit';
+import { cur, at, Counter, DEFAULT_SPEAKER, EASE_POP, GRADES, Hit, KIT_FONTS, mix, move, Scene, SfxProvider, Speaker, SpeakerSchema, useT, Vignette, Words } from '../motion-kit';
 import { inertialSettle, seededRandom } from '../design-system/physics';
 
 /** versus-gauge: one dial, two sides. The camera argues for A, then B, then asks you. */
@@ -86,7 +86,7 @@ export const VersusDial: React.FC<{ p: VersusGaugeProps }> = ({ p }) => {
           <div style={{ display: 'flex', gap: 24, marginTop: 40, justifyContent: 'flex-end' }}>{ICONS.map((I, i) => { const q = move(t, 3.45 + i * 0.3, 0.45, EASE_POP); return <div key={i} style={{ width: 98, height: 98, borderRadius: 24, background: 'linear-gradient(180deg,#F4F8FF,#2F73EA)', display: 'grid', placeItems: 'center', opacity: move(t, 3.45 + i * 0.3, 0.12), transform: `translateY(${(1 - q) * -46}px) scale(${mix(0.6, 1, q)})`, boxShadow: `0 0 ${mix(90, 22, q)}px rgba(120,170,255,0.75)` }}><I size={50} color="#0A1E63" strokeWidth={2.4} /></div>; })}</div>
         </div>}
         {t > 6 && t < 10.6 && <div style={{ position: 'absolute', left: 1650, top: 400, opacity: 1 - back }}><Words size={92} weight={700} text={p.b.claim} at={6.75} step={0.14} glow="0 0 26px rgba(150,190,255,0.35)" /><Words size={46} weight={500} color="#BFD2F5" text={p.b.but} at={7.5} step={0.12} style={{ marginTop: 16 }} /></div>}
-        {t > 10.6 && [0, 1].map((i) => <Counter key={i} prefix="$" from={p.money[i] * 0.55} to={p.money[i]} at={10.75} dur={2.2} size={80} weight={700} color={i ? '#7FB0FF' : '#56607a'} style={at(960 + (i ? 1 : -1) * 712, 330, { opacity: move(t, 10.75, 0.4) })} />)}
+        {t > 10.6 && [0, 1].map((i) => <Counter key={i} prefix={cur()} from={p.money[i] * 0.55} to={p.money[i]} at={10.75} dur={2.2} size={80} weight={700} color={i ? '#7FB0FF' : '#56607a'} style={at(960 + (i ? 1 : -1) * 712, 330, { opacity: move(t, 10.75, 0.4) })} />)}
       </AbsoluteFill>
       {t > 10.9 && <div style={at(960, 205)}><Words size={58} weight={600} text={p.question[0]} at={10.9} step={0.08} /><Words size={236} weight={700} tracking="-0.055em" text={p.question[1]} at={11.6} dur={0.5} style={{ justifyContent: 'center', marginTop: -14 }} /></div>}
       {cash.map((k, i) => { const u = t - k.d; if (u < 0) return null; return <div key={i} style={{ position: 'absolute', left: k.x + Math.sin(u * 4 + i) * 60, top: -420 + u * k.v, width: k.s, height: k.s * 0.44, borderRadius: 8, border: `${k.s * 0.02}px solid #9CC3FF`, background: 'linear-gradient(120deg,#103a9c,#5E9CF5)', display: 'grid', placeItems: 'center', transform: `perspective(700px) rotate(${k.a + u * 160}deg) rotateY(${u * 260}deg)`, filter: `blur(${k.b * 0.6}px)`, opacity: 0.94 }}><div style={{ width: k.s * 0.24, height: k.s * 0.24, borderRadius: '50%', border: '4px solid #BBD6FF' }} /></div>; })}
